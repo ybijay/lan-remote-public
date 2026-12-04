@@ -157,12 +157,12 @@ setup, and what can be reached when nobody is signed in.
 
 | | Standard account | Administrator account |
 |---|---|---|
-| View another computer | ✅ Yes. Sending shortcuts like Cmd+Tab needs **Accessibility** turned on, which macOS may only let an administrator do. | ✅ Yes |
-| Share this Mac | ✅ Yes, once **Screen & System Audio Recording** and **Accessibility** are turned on. macOS may ask for an administrator's name and password to turn them on. | ✅ Yes. Turn both on once. |
+| View another computer | ✅ Yes. No administrator password needed. | ✅ Yes |
+| Share this Mac | ✅ Yes. Each account allows **Screen & System Audio Recording** and **Accessibility** once, without an administrator password. | ✅ Yes. Turn both on once. |
 | Reach the Mac at its lock screen | ❌ No | ❌ Not with lan-remote alone: see Troubleshooting |
 
-There's no service on a Mac. The Mac rows for a standard account haven't been
-tested yet.
+There's no service on a Mac. Tested with a standard account on macOS 27. On a
+company-managed Mac, IT can turn these permissions off for everyone.
 
 **Using it on a work computer?** Check your company's rules first. Company-managed
 computers can block apps that aren't on an approved list, keep these permissions
