@@ -69,7 +69,10 @@ Version 0.1.0. **Both computers need the same version.**
 1. Open the downloaded zip, then drag **lan-remote** into your **Applications** folder.
 2. Open **lan-remote** from Applications. A small window opens on
    **Connect to another computer**.
-3. The first time, macOS asks you to allow lan-remote under **Accessibility**.
+3. On recent macOS, the first connection asks whether lan-remote may
+   **find devices on your local network**. Click **Allow**, or it can't reach
+   the other computer.
+4. The first time, macOS asks you to allow lan-remote under **Accessibility**.
    Allow it in **System Settings → Privacy & Security → Accessibility**. It's needed
    so that shortcuts like Cmd+Tab reach the other computer, and so a viewer can
    use this Mac's mouse and keyboard when you share it.
