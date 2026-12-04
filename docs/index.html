@@ -127,6 +127,15 @@ details { background: var(--surface); border: 1px solid var(--line); border-radi
 details summary { cursor: pointer; font-weight: 600; }
 details p { color: var(--muted); margin: 10px 0 0; }
 
+.love { display: flex; gap: 20px; align-items: flex-start; padding: 28px; }
+.love h2 { margin: 0 0 8px; }
+.love p { margin: 0; color: var(--muted); max-width: 44em; }
+.heart {
+  flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 28px; color: #e5484d; background: rgba(229, 72, 77, .12);
+}
+@media (max-width: 520px) { .love { flex-direction: column; } }
+
 footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 860px) {
@@ -169,7 +178,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
           <span>Download for Windows<small>Windows 10 and 11, 64-bit</small></span>
         </a>
       </div>
-      <p class="fine">Free. Version 0.1.0. Install the same version on both computers.</p>
+      <p class="fine">Completely free: no ads, no accounts, no catch. Version 0.1.0, install the same version on both computers.</p>
     </div>
 
     <svg class="art" viewBox="0 0 440 300" role="img" aria-label="A laptop and a desktop monitor showing the same screen, connected by two arrows over the home network">
@@ -346,9 +355,21 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   </div>
 </section>
 
+<section id="love">
+  <div class="wrap">
+    <div class="card love">
+      <div class="heart" aria-hidden="true">♥</div>
+      <div>
+        <h2>Free, and made with love</h2>
+        <p>lan-remote is completely free. It was built with love, by a developer for developers, and for anyone with more than one computer at home who just wants them to talk to each other. No ads, no accounts, no subscriptions, no tracking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    lan-remote 0.1.0 · Free, MIT license · Written in Rust · <a href="https://github.com/ybijay/lan-remote-public">GitHub</a>
+    lan-remote 0.1.0 · Free forever, MIT license · Made with ♥ in Rust · <a href="https://github.com/ybijay/lan-remote-public">GitHub</a>
   </div>
 </footer>
 

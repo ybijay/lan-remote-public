@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>See and control your other computer at home: Mac or Windows, in any direction.</b><br>
-  No accounts, no cloud, no subscription. Your screen never leaves your home network.
+  No accounts, no cloud, no subscription. Your screen never leaves your home network.<br>
+  <i>Completely free, and made with ♥ for developers and anyone with more than one computer at home.</i>
 </p>
 
 <p align="center">
@@ -191,6 +192,12 @@ VNC viewer, and connect with lan-remote.
 - Ctrl+Alt+Del can't be sent. Windows admin prompts (UAC) can only be controlled
   when the optional service is installed.
 - One viewer per computer at a time.
+
+## Free, and made with love
+
+lan-remote is completely free. It was built with love, by a developer for
+developers, and for anyone with more than one computer at home who just wants
+them to talk to each other. No ads, no accounts, no subscriptions, no tracking.
 
 ## About
 
