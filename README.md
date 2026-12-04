@@ -143,8 +143,8 @@ the menu-bar item (Mac).
 ## Standard account or administrator?
 
 A standard (non-administrator) account, such as many work computers have, can
-view another computer without any help. Sharing needs an administrator once
-for the setup. Here is what changes, and what can be reached when nobody is
+view another computer without any help. Sharing needs an administrator's
+password once, the first time. Here is what changes, and what can be reached when nobody is
 signed in.
 
 **Windows**
@@ -161,8 +161,8 @@ signed in.
 | | Standard account | Administrator account |
 |---|---|---|
 | Install | Into the **Applications** folder inside your home folder (press Shift+Cmd+H in Finder; make the folder if it isn't there). The main Applications folder needs an administrator. | Into **Applications** |
-| View another computer | ✅ Yes, no administrator needed. Cmd+Tab and similar shortcuts stay on your Mac unless an administrator allows **Accessibility**. | ✅ Yes |
-| Share this Mac | ✅ Yes, once an administrator has typed their name and password to allow **Screen & System Audio Recording** and **Accessibility** for lan-remote. | ✅ Yes. Turn both on once. |
+| View another computer | ✅ Yes, no administrator needed. Cmd+Tab and similar shortcuts stay on your Mac unless **Accessibility** is allowed, which may ask for an administrator. | ✅ Yes |
+| Share this Mac | ✅ Yes. The first time, macOS asks once for an administrator's name and password; after that, the remaining permission prompts (**Screen & System Audio Recording**, **Accessibility**) just need **Allow**. | ✅ Yes. Turn both on once. |
 | Reach the Mac at its lock screen | ❌ No | ❌ Not with lan-remote alone: see Troubleshooting |
 
 There's no service on a Mac. Tested with a standard account on macOS 27, with a
