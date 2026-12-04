@@ -67,6 +67,8 @@ Version 0.1.0. **Both computers need the same version.**
 ### Mac
 
 1. Open the downloaded zip, then drag **lan-remote** into your **Applications** folder.
+   On a standard (non-administrator) account, use the Applications folder inside
+   your home folder instead: see [Standard account or administrator?](#standard-account-or-administrator).
 2. Open **lan-remote** from Applications. A small window opens on
    **Connect to another computer**.
 3. On recent macOS, the first connection asks whether lan-remote may
@@ -140,9 +142,10 @@ the menu-bar item (Mac).
 
 ## Standard account or administrator?
 
-lan-remote doesn't need administrator rights. A standard account, such as
-many work computers have, can view and share. What changes is the one-time
-setup, and what can be reached when nobody is signed in.
+A standard (non-administrator) account, such as many work computers have, can
+view another computer without any help. Sharing needs an administrator once
+for the setup. Here is what changes, and what can be reached when nobody is
+signed in.
 
 **Windows**
 
@@ -157,12 +160,14 @@ setup, and what can be reached when nobody is signed in.
 
 | | Standard account | Administrator account |
 |---|---|---|
-| View another computer | ✅ Yes. No administrator password needed. | ✅ Yes |
-| Share this Mac | ✅ Yes. Each account allows **Screen & System Audio Recording** and **Accessibility** once, without an administrator password. | ✅ Yes. Turn both on once. |
+| Install | Into the **Applications** folder inside your home folder (press Shift+Cmd+H in Finder; make the folder if it isn't there). The main Applications folder needs an administrator. | Into **Applications** |
+| View another computer | ✅ Yes, no administrator needed. Cmd+Tab and similar shortcuts stay on your Mac unless an administrator allows **Accessibility**. | ✅ Yes |
+| Share this Mac | ✅ Yes, once an administrator has typed their name and password to allow **Screen & System Audio Recording** and **Accessibility** for lan-remote. | ✅ Yes. Turn both on once. |
 | Reach the Mac at its lock screen | ❌ No | ❌ Not with lan-remote alone: see Troubleshooting |
 
-There's no service on a Mac. Tested with a standard account on macOS 27. On a
-company-managed Mac, IT can turn these permissions off for everyone.
+There's no service on a Mac. Tested with a standard account on macOS 27, with a
+fresh install. On a company-managed Mac, IT can turn these permissions off for
+everyone.
 
 **Using it on a work computer?** Check your company's rules first. Company-managed
 computers can block apps that aren't on an approved list, keep these permissions
