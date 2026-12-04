@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lan-remote</title>
+<meta name="description" content="See and control your other computer at home, Mac or Windows, in any direction. No accounts, no cloud: your screen never leaves your home network.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --text: #16202c;
+  --muted: #5a6878;
+  --line: #e2e8f0;
+  --accent: #1f6fe5;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f0ff;
+  --teal: #10a39a;
+  --amber: #f2a320;
+  --red: #c8202c;
+  --code: #eef2f7;
+  --shadow: 0 1px 2px rgba(16, 32, 48, .06), 0 8px 24px rgba(16, 32, 48, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141b;
+    --surface: #161e27;
+    --text: #e6edf4;
+    --muted: #9aa8b6;
+    --line: #26323f;
+    --accent: #5b9cff;
+    --accent-ink: #0b1220;
+    --accent-soft: #15253d;
+    --code: #1d2733;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+nav a:hover { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+.hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; }
+.hero p.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 20px; border-radius: 12px; font-weight: 600; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn small { display: block; font-weight: 400; font-size: 12.5px; opacity: .85; line-height: 1.2; }
+.fine { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+.art { width: 100%; height: auto; }
+
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section h2 { font-size: 30px; margin: 0 0 10px; letter-spacing: -.01em; }
+section p.sub { color: var(--muted); margin: 0 0 32px; max-width: 46em; }
+
+.problems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature .ic {
+  width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); margin-bottom: 12px;
+}
+.feature .ic svg { width: 22px; height: 22px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+.step { position: relative; padding-top: 52px; }
+.step::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; top: 18px; left: 20px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; font-weight: 700; font-size: 14px;
+}
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  padding: 9px 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.panel ol { margin: 0; padding-left: 22px; }
+.panel li { margin: 0 0 10px; }
+.panel h3 { margin: 22px 0 8px; font-size: 18px; }
+.panel h3:first-child { margin-top: 0; }
+kbd, code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em;
+  background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+}
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ul.ticks { list-style: none; padding: 0; margin: 0; }
+ul.ticks li { padding-left: 28px; position: relative; margin-bottom: 10px; }
+ul.ticks li::before {
+  content: ""; position: absolute; left: 4px; top: 8px; width: 12px; height: 7px;
+  border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg);
+}
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin: 10px 0 0; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: 16px; }
+  .hero .art { max-width: 460px; margin: 0 auto; }
+  .problems { grid-template-columns: 1fr 1fr; }
+  .features, .steps, .two { grid-template-columns: 1fr; }
+  nav a.opt { display: none; }
+}
+@media (max-width: 520px) {
+  .problems { grid-template-columns: 1fr; }
+  nav a { margin-left: 14px; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.png" alt="">lan-remote</a>
+    <nav>
+      <a class="opt" href="#why">Why</a>
+      <a href="#install">Install</a>
+      <a class="opt" href="#security">Security</a>
+      <a href="https://github.com/ybijay/lan-remote-public">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Your other computer, right here.</h1>
+      <p class="lead">See and control any computer at home from any other, Mac or Windows, in any direction. No accounts, no cloud: your screen never leaves your home network.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Download for Mac<small>macOS 11+, Intel and Apple silicon</small></span>
+        </a>
+        <a class="btn primary" href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Download for Windows<small>Windows 10 and 11, 64-bit</small></span>
+        </a>
+      </div>
+      <p class="fine">Free. Version 0.1.0. Install the same version on both computers.</p>
+    </div>
+
+    <svg class="art" viewBox="0 0 440 300" role="img" aria-label="A laptop and a desktop monitor showing the same screen, connected by two arrows over the home network">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3a8bff"/><stop offset="1" stop-color="#1f5fd0"/>
+        </linearGradient>
+      </defs>
+      <!-- desktop monitor -->
+      <rect style="fill:var(--surface);stroke:var(--line)" x="230" y="30" width="190" height="130" rx="10" stroke-width="2"/>
+      <rect x="240" y="40" width="170" height="104" rx="4" fill="url(#scr)"/>
+      <rect x="250" y="50" width="70" height="44" rx="3" fill="#ffffff" opacity=".9"/>
+      <rect x="328" y="50" width="72" height="20" rx="3" fill="#ffffff" opacity=".55"/>
+      <rect x="328" y="76" width="50" height="18" rx="3" fill="#ffffff" opacity=".35"/>
+      <rect x="250" y="102" width="150" height="8" rx="4" fill="#ffffff" opacity=".35"/>
+      <rect style="fill:var(--red)" x="290" y="40" width="70" height="7" rx="2"/>
+      <path style="fill:var(--line)" d="M312 160 l-8 26 h42 l-8 -26z"/>
+      <rect style="fill:var(--line)" x="290" y="186" width="70" height="7" rx="3.5"/>
+      <!-- laptop -->
+      <rect style="fill:var(--surface);stroke:var(--line)" x="30" y="140" width="170" height="112" rx="9" stroke-width="2"/>
+      <rect x="40" y="150" width="150" height="92" rx="4" fill="url(#scr)"/>
+      <rect x="48" y="158" width="62" height="39" rx="3" fill="#ffffff" opacity=".9"/>
+      <rect x="117" y="158" width="64" height="18" rx="3" fill="#ffffff" opacity=".55"/>
+      <rect x="117" y="181" width="44" height="16" rx="3" fill="#ffffff" opacity=".35"/>
+      <rect x="48" y="205" width="133" height="7" rx="3.5" fill="#ffffff" opacity=".35"/>
+      <path style="fill:var(--line)" d="M14 252 h202 l-12 14 h-178z"/>
+      <!-- arrows -->
+      <path style="stroke:var(--teal)" d="M150 118 C 170 80, 200 70, 222 74" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <path style="stroke:var(--teal)" d="M214 64 l12 10 -14 6" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path style="stroke:var(--amber)" d="M300 214 C 280 250, 250 262, 222 258" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <path style="stroke:var(--amber)" d="M230 268 l-12 -10 14 -6" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why another remote desktop?</h2>
+    <p class="sub">Most homes have a mix of computers: a Windows PC in the study, a MacBook on the couch. Reaching one from the other should be simple, but the usual options don't fit a home.</p>
+    <div class="problems">
+      <div class="card"><h3>Cloud tools</h3><p>Need an account, often a subscription, and route your screen through someone else's servers, even when both computers are in the same room.</p></div>
+      <div class="card"><h3>Windows Remote Desktop</h3><p>Can't be hosted on Windows Home, and can't show a Mac.</p></div>
+      <div class="card"><h3>macOS Screen Sharing</h3><p>Made for Mac to Mac. Windows is left out.</p></div>
+      <div class="card"><h3>VNC</h3><p>Works almost everywhere, but is usually slow, and often unencrypted unless set up carefully.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>One small app. Any direction.</h2>
+    <p class="sub">Run lan-remote on two computers on the same network, type the other computer's address and a PIN, and you're in.</p>
+    <div class="features">
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg></div>
+        <h3>Mac and Windows, both ways</h3><p>Windows to Mac, Mac to Windows, Mac to Mac, Windows to Windows. One app does both viewing and sharing.</p>
+      </div>
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/></svg></div>
+        <h3>Stays at home</h3><p>Computers connect directly over your Wi-Fi or cable. No internet, accounts, relay servers or sign-ups.</p>
+      </div>
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Encrypted, PIN never sent</h3><p>Both sides turn the PIN into a session key. Nobody on the network can watch, type, or learn the PIN.</p>
+      </div>
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>You stay in control</h3><p>The shared computer asks "Allow this connection?" first, and shows a red bar with a Disconnect button for the whole session.</p>
+      </div>
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Quick and light</h3><p>Only the parts of the screen that change are sent, compressed.</p>
+      </div>
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+        <h3>Feels local</h3><p>Alt+Tab, Cmd+Tab and the Windows key go to the other computer. Ctrl and Cmd swap between Mac and Windows, and copy and paste works both ways.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, about a minute the first time.</p>
+    <div class="steps">
+      <div class="card step"><h3>Share</h3><p>On the computer you want to reach, click <b>Share this computer…</b>, pick a PIN and click <b>Start sharing</b>. It shows its address, like <code>192.168.1.23</code>.</p></div>
+      <div class="card step"><h3>Connect</h3><p>On the other computer, type that address and PIN and click <b>Connect</b>.</p></div>
+      <div class="card step"><h3>Allow</h3><p>The shared computer asks <b>"Allow this connection?"</b>. Click Allow, and the screen appears. Close the window to end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install and first run</h2>
+    <p class="sub">Nothing to set up on a server, and no admin rights needed. Install the same version on both computers.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">Mac</button>
+      <button class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false">Windows</button>
+    </div>
+
+    <div class="card panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+      <h3>Install</h3>
+      <ol>
+        <li><a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip">Download lan-remote-mac.zip</a> and open it.</li>
+        <li>Drag <b>lan-remote</b> into your <b>Applications</b> folder, then open it from there. It's signed and notarized by Apple, so it opens normally.</li>
+        <li>The first time, macOS asks you to allow lan-remote under <b>Accessibility</b>. Allow it in <b>System Settings → Privacy &amp; Security → Accessibility</b>, so shortcuts like Cmd+Tab reach the other computer.</li>
+      </ol>
+      <h3>To share this Mac</h3>
+      <ol>
+        <li>Click <b>Share this Mac…</b>, choose a PIN and click <b>Start sharing</b>. lan-remote moves to the right end of the menu bar, near the clock.</li>
+        <li>The first time, turn on lan-remote in <b>System Settings → Privacy &amp; Security</b> under both <b>Screen &amp; System Audio Recording</b> and <b>Accessibility</b>. Then click <b>lan-remote</b> in the menu bar, choose <b>Quit</b>, and open it again.</li>
+        <li>Click <b>lan-remote</b> in the menu bar to see this Mac's address, and give it and the PIN to the other person.</li>
+      </ol>
+    </div>
+
+    <div class="card panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" hidden>
+      <h3>Install</h3>
+      <ol>
+        <li><a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip">Download lan-remote-windows.zip</a> and unzip it anywhere, for example on your Desktop.</li>
+        <li>Double-click <b>lan-remote.exe</b>.</li>
+        <li>If Windows shows <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b>. It appears because the app isn't signed with a paid Windows certificate.</li>
+      </ol>
+      <h3>To share this PC</h3>
+      <ol>
+        <li>Click <b>Share this computer…</b>, choose a PIN and click <b>Start sharing</b>. A small window shows this PC's address.</li>
+        <li>The first time, Windows Firewall asks about network access: click <b>Allow</b>. Without it, nobody can connect.</li>
+        <li>Give the address and PIN to the other person. <b>Stop sharing</b> in the small window ends sharing.</li>
+      </ol>
+      <h3>Optional: reach this PC any time</h3>
+      <p>To connect even when nobody is at the PC, including at its lock screen, install lan-remote as a Windows service. In a Command Prompt opened with <b>Run as administrator</b>, in the folder with lan-remote.exe:</p>
+      <pre><code>lan-remote.exe install-service --password &lt;a long PIN&gt;</code></pre>
+      <p>There's no Allow question in this mode, but the red bar still shows during every session. Remove it with <code>lan-remote.exe uninstall-service</code>.</p>
+    </div>
+
+    <h3 style="margin-top:28px">In the viewer</h3>
+    <p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> toggles full screen. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd> switches between the other computer's monitors. Close the window to disconnect.</p>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Private by design</h2>
+    <div class="two">
+      <div class="card">
+        <ul class="ticks">
+          <li><b>The PIN never travels over the network.</b> A password-authenticated key exchange (SPAKE2) turns it into a session key on both sides, so nobody can learn it or test guesses from captured traffic.</li>
+          <li><b>Everything is encrypted</b> with ChaCha20-Poly1305.</li>
+          <li><b>Direct connection only</b>, on TCP port 47000. No servers, accounts or telemetry.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="ticks">
+          <li><b>Asked first:</b> nobody connects until the person at the shared computer clicks Allow.</li>
+          <li><b>Always visible:</b> a red bar shows the whole session, with a Disconnect button.</li>
+          <li><b>One at a time:</b> one viewer per computer, and a computer either shares or views, never both.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>It says "Could not connect".</summary><p>Check that both computers are on the same network and that the address matches what the shared computer shows. On Windows, make sure lan-remote is allowed in Windows Firewall for the network you're on. A VPN on either computer can block local connections; pause it and try again.</p></details>
+    <details><summary>It says "different version".</summary><p>Install the same version of lan-remote on both computers.</p></details>
+    <details><summary>It says the other computer is busy.</summary><p>Someone else is already viewing it, or lan-remote is open there to view another computer. It works one direction at a time.</p></details>
+    <details><summary>The Mac shows ⚠ next to lan-remote in the menu bar.</summary><p>Screen &amp; System Audio Recording or Accessibility is still off for lan-remote. Turn both on in System Settings → Privacy &amp; Security, then quit and reopen lan-remote.</p></details>
+    <details><summary>Can I unlock a locked Mac with it?</summary><p>Not by typing: macOS only lets its own Screen Sharing type at the lock screen. Turn on System Settings → General → Sharing → Screen Sharing once, connect any VNC viewer to unlock, close it, then connect with lan-remote.</p></details>
+    <details><summary>Does it work over the internet?</summary><p>No, on purpose. lan-remote is for computers on the same home network.</p></details>
+    <details><summary>Can I copy files or hear sound?</summary><p>Not yet. Text copy and paste works both ways.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    lan-remote 0.1.0 · Free, MIT license · Written in Rust · <a href="https://github.com/ybijay/lan-remote-public">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.tab');
+    function pick(id) {
+      tabs.forEach(function (t) {
+        var on = t.id === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.id); }); });
+    if (/Windows/i.test(navigator.userAgent)) pick('tab-win');
+  })();
+</script>
+</body>
+</html>

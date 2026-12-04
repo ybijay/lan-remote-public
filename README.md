@@ -1,0 +1,198 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="lan-remote icon">
+</p>
+
+<h1 align="center">lan-remote</h1>
+
+<p align="center">
+  <b>See and control your other computer at home: Mac or Windows, in any direction.</b><br>
+  No accounts, no cloud, no subscription. Your screen never leaves your home network.
+</p>
+
+<p align="center">
+  <a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip"><b>Download for Mac</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip"><b>Download for Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://ybijay.github.io/lan-remote-public/">Website</a>
+</p>
+
+---
+
+## The problem
+
+Most homes have a mix of computers: a Windows PC in the study, a MacBook on
+the couch, maybe an old laptop running something in the corner. Reaching one
+from the other should be simple, but the usual options don't fit:
+
+- **Cloud remote-desktop tools** need an account, often a subscription, and
+  send your connection through someone else's servers, even when both
+  computers sit three metres apart.
+- **Windows Remote Desktop** can't be hosted on Windows Home, and can't show a Mac.
+- **macOS Screen Sharing** is built for Mac to Mac.
+- **VNC** works everywhere, but is usually slow, and often unencrypted
+  unless you set it up carefully.
+
+## What lan-remote does
+
+lan-remote is one small app for Mac and Windows. Run it on two computers on
+the same home network, type the other computer's address and a PIN, and you
+see its screen and use its mouse and keyboard. That's it.
+
+- **Any direction:** Windows → Mac, Mac → Windows, Windows → Windows, Mac → Mac.
+- **Local only:** computers talk directly over your Wi-Fi or cable. No internet,
+  accounts, relay servers or sign-ups.
+- **Private and encrypted:** the PIN is never sent over the network. Both sides
+  turn it into a session key, and everything after that is encrypted.
+- **You stay in control:** the shared computer asks **"Allow this connection?"**
+  first, and shows a red bar for the whole session with a **Disconnect** button.
+- **Fast:** only the parts of the screen that change are sent, compressed.
+- **Feels local:** keyboard shortcuts (Alt+Tab, Cmd+Tab, the Windows key) go to
+  the other computer. Ctrl and Cmd are swapped automatically between Mac and Windows,
+  so copy and paste work as you'd expect. The text clipboard is shared both ways.
+- **Nothing to install:** a single app per computer, with no admin rights needed.
+
+## Download
+
+| | File | Requirements |
+|---|---|---|
+| **Mac** | [lan-remote-mac.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip) | macOS 11 or later, Intel or Apple silicon. Signed and notarized by Apple. |
+| **Windows** | [lan-remote-windows.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip) | Windows 10 or 11, 64-bit. |
+
+Version 0.1.0. **Both computers need the same version.**
+
+## Install and first run
+
+### Mac
+
+1. Open the downloaded zip, then drag **lan-remote** into your **Applications** folder.
+2. Open **lan-remote** from Applications. A small window opens on
+   **Connect to another computer**.
+3. The first time, macOS asks you to allow lan-remote under **Accessibility**.
+   Allow it in **System Settings → Privacy & Security → Accessibility**. It's needed
+   so that shortcuts like Cmd+Tab reach the other computer, and so a viewer can
+   use this Mac's mouse and keyboard when you share it.
+
+To **share this Mac**, also turn on lan-remote under
+**System Settings → Privacy & Security → Screen & System Audio Recording**.
+Then quit lan-remote from its menu-bar item and open it again.
+
+### Windows
+
+1. Unzip the download anywhere, for example on your Desktop. There's nothing to install.
+2. Double-click **lan-remote.exe**.
+3. If Windows shows **"Windows protected your PC"**, click **More info**, then
+   **Run anyway**. This appears because the app isn't signed with a paid Windows
+   certificate. It appears once.
+4. The first time you **share** this PC, Windows Firewall asks about network
+   access. Click **Allow**. Without it, nobody can connect.
+
+## How to use it
+
+lan-remote opens on **Connect to another computer**. Its
+**Share this computer…** button (**Share this Mac…** on a Mac) switches to
+sharing, and back. Next time it opens on whichever you used last.
+
+### Share a computer (let someone see and control it)
+
+1. Click **Share this computer…**, choose a PIN (6 or more digits is safer)
+   and click **Start sharing**.
+2. lan-remote shows this computer's address, such as `192.168.1.23`.
+   - **Windows:** in a small "Sharing this computer" window.
+   - **Mac:** click **lan-remote** at the right end of the menu bar, near the clock.
+3. Give the other person that address and your PIN.
+4. When they connect, you're asked **"Allow this connection?"**. Allow it only if
+   you expect them. No answer within 30 seconds counts as no.
+5. A red bar shows at the top of the screen for as long as someone is connected.
+   Click **Disconnect** on it to end the session.
+
+To stop sharing: **Stop sharing** in the small window (Windows), or **Quit** in
+the menu-bar item (Mac).
+
+### View and control another computer
+
+1. On the start window, type the other computer's address and its PIN.
+2. Click **Connect**. A window opens with the other computer's screen.
+3. Close the window to disconnect.
+
+| Shortcut in the viewer | What it does |
+|---|---|
+| **Ctrl+Alt+Enter** | Full screen on and off |
+| **Ctrl+Alt+← / →** | Switch between the other computer's monitors |
+
+## Security and privacy
+
+- **The PIN never travels over the network.** Both computers turn it into a
+  shared session key with a password-authenticated key exchange (SPAKE2). Someone
+  watching the network can't learn the PIN or test guesses offline.
+- **Everything is encrypted** with ChaCha20-Poly1305 after that.
+- **Nothing leaves your network.** lan-remote connects directly from one computer
+  to the other, on TCP port 47000. There are no servers, accounts or telemetry.
+- **The person at the shared computer decides:** they're asked before anyone
+  connects, they see a red bar during the whole session, and they can end it with
+  one click.
+- **One viewer at a time**, and a computer either shares or views, never both,
+  so screens can't loop inside each other.
+
+## Optional: unattended access to a Windows PC
+
+Normally someone at the shared PC has to start sharing and click Allow. If you
+want to reach your own PC at any time, including at its lock screen and sign-in
+screen, you can install lan-remote as a Windows service. This is the only part
+that needs an administrator, once.
+
+In a Command Prompt opened with **Run as administrator**, in the folder with
+lan-remote.exe:
+
+```
+lan-remote.exe install-service --password <a long PIN>
+```
+
+It copies the app to `C:\Program Files\lan-remote`, stores only a hash of the
+PIN, allows it through the firewall on private networks, and starts with Windows.
+There's no "Allow" question in this mode, but the red bar still shows during
+every session. To remove it:
+
+```
+lan-remote.exe uninstall-service
+```
+
+## Troubleshooting
+
+**"Could not connect"**
+- Check that both computers are on the same network, and that the address
+  matches what the shared computer shows.
+- On Windows, make sure lan-remote is allowed in Windows Firewall, for the type
+  of network you're on (Private or Public).
+- A VPN on either computer can block local connections. Pause it and try again.
+
+**"Wrong PIN"**: type the PIN chosen on the shared computer.
+
+**"That computer runs a different version"**: install the same version of
+lan-remote on both computers.
+
+**"That computer is busy"**: someone else is already viewing it, or lan-remote is
+open there to view another computer. One direction at a time.
+
+**The Mac shows ⚠ next to lan-remote in the menu bar**: Screen Recording or
+Accessibility is still off for lan-remote. Turn both on in System Settings →
+Privacy & Security, then quit and reopen lan-remote.
+
+**The viewer shows the Mac's lock screen but typing does nothing**: macOS only
+lets its own Screen Sharing type at the lock screen. Turn on
+System Settings → General → Sharing → **Screen Sharing** once on that Mac.
+Then, to unlock, connect any VNC viewer to the Mac, type its password, close the
+VNC viewer, and connect with lan-remote.
+
+## Known limits
+
+- Works on the local network only. It isn't meant to cross the internet.
+- Text clipboard only. No file transfer or sound yet.
+- Ctrl+Alt+Del can't be sent. Windows admin prompts (UAC) can only be controlled
+  when the optional service is installed.
+- One viewer per computer at a time.
+
+## About
+
+lan-remote is written in Rust. This repository holds the ready-to-run apps and
+their documentation. License: [MIT](LICENSE).
