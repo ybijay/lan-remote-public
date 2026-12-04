@@ -135,6 +135,37 @@ the menu-bar item (Mac).
 - **One viewer at a time**, and a computer either shares or views, never both,
   so screens can't loop inside each other.
 
+## Standard account or administrator?
+
+lan-remote doesn't need administrator rights. A standard account, such as
+many work computers have, can view and share. What changes is the one-time
+setup, and what can be reached when nobody is signed in.
+
+**Windows**
+
+| | Standard account | Administrator account |
+|---|---|---|
+| View another computer | ✅ Yes | ✅ Yes |
+| Share this PC while you're signed in | ✅ Yes, but the first time, Windows Firewall needs an administrator to click **Allow** (or IT to allow it). Until then nobody can connect. | ✅ Yes. Click **Allow** in the firewall prompt once. |
+| Control windows that run as administrator, and admin prompts (UAC) | ❌ No | ❌ Not with the normal app |
+| Reach the PC at its lock or sign-in screen | ❌ No | ✅ With the optional service below (one-time setup) |
+
+**Mac**
+
+| | Standard account | Administrator account |
+|---|---|---|
+| View another computer | ✅ Yes. Sending shortcuts like Cmd+Tab needs **Accessibility** turned on, which macOS may only let an administrator do. | ✅ Yes |
+| Share this Mac | ✅ Yes, once **Screen & System Audio Recording** and **Accessibility** are turned on. macOS may ask for an administrator's name and password to turn them on. | ✅ Yes. Turn both on once. |
+| Reach the Mac at its lock screen | ❌ No | ❌ Not with lan-remote alone: see Troubleshooting |
+
+There's no service on a Mac. The Mac rows for a standard account haven't been
+tested yet.
+
+**Using it on a work computer?** Check your company's rules first. Company-managed
+computers can block apps that aren't on an approved list, keep these permissions
+turned off, block incoming connections, or simply not allow remote-control
+software. If lan-remote won't start or nobody can connect, ask your IT team.
+
 ## Optional: unattended access to a Windows PC
 
 Normally someone at the shared PC has to start sharing and click Allow. If you

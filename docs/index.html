@@ -123,6 +123,20 @@ ul.ticks li::before {
   border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg);
 }
 
+table.acc { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.acc th { text-align: left; color: var(--muted); font-weight: 600; font-size: 13px; padding: 0 8px 8px 0; }
+table.acc td { border-top: 1px solid var(--line); padding: 10px 8px 10px 0; vertical-align: top; }
+table.acc td:first-child { width: 42%; font-weight: 600; }
+table.acc td span { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+td.y { color: var(--teal); font-weight: 600; }
+td.n { color: var(--red); font-weight: 600; }
+@media (prefers-color-scheme: dark) { td.n { color: #ff6b73; } }
+.th { margin: 0 0 12px; font-size: 18px; }
+.note { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+.work { margin-top: 16px; }
+.work h3 { margin: 0 0 6px; }
+.work p { margin: 0; color: var(--muted); }
+
 details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
 details summary { cursor: pointer; font-weight: 600; }
 details p { color: var(--muted); margin: 10px 0 0; }
@@ -159,6 +173,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     <nav>
       <a class="opt" href="#why">Why</a>
       <a href="#install">Install</a>
+      <a class="opt" href="#accounts">Accounts</a>
       <a class="opt" href="#security">Security</a>
       <a href="https://github.com/ybijay/lan-remote-public">GitHub</a>
     </nav>
@@ -317,6 +332,43 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 
     <h3 style="margin-top:28px">In the viewer</h3>
     <p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> toggles full screen. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd> switches between the other computer's monitors. Close the window to disconnect.</p>
+  </div>
+</section>
+
+<section id="accounts">
+  <div class="wrap">
+    <h2>Standard account or administrator?</h2>
+    <p class="sub">lan-remote doesn't need administrator rights. A standard account, such as many work computers have, can view and share. What changes is the one-time setup, and what can be reached when nobody is signed in.</p>
+    <div class="two">
+      <div class="card">
+        <h3 class="th">Windows</h3>
+        <table class="acc">
+          <thead><tr><th></th><th>Standard</th><th>Admin</th></tr></thead>
+          <tbody>
+            <tr><td>View another computer</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Share this PC while signed in</td><td class="y">Yes<span>An administrator (or IT) must allow it in Windows Firewall the first time</span></td><td class="y">Yes<span>Click Allow in the firewall prompt once</span></td></tr>
+            <tr><td>Control admin windows and UAC prompts</td><td class="n">No</td><td class="n">No<span>Not with the normal app</span></td></tr>
+            <tr><td>Reach the PC at its lock or sign-in screen</td><td class="n">No</td><td class="y">Yes<span>With the optional service</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 class="th">Mac</h3>
+        <table class="acc">
+          <thead><tr><th></th><th>Standard</th><th>Admin</th></tr></thead>
+          <tbody>
+            <tr><td>View another computer</td><td class="y">Yes<span>Sending Cmd+Tab and other shortcuts needs Accessibility, which may need an admin to turn on</span></td><td class="y">Yes</td></tr>
+            <tr><td>Share this Mac</td><td class="y">Yes<span>Once Screen Recording and Accessibility are on; macOS may ask for an admin's password</span></td><td class="y">Yes<span>Turn both on once</span></td></tr>
+            <tr><td>Reach the Mac at its lock screen</td><td class="n">No</td><td class="n">No<span>macOS blocks typing there; see Questions</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">There's no service on a Mac. The standard-account rows haven't been tested yet.</p>
+      </div>
+    </div>
+    <div class="card work">
+      <h3>Using it on a work computer?</h3>
+      <p>Check your company's rules first. Company-managed computers can block apps that aren't on an approved list, keep these permissions turned off, block incoming connections, or simply not allow remote-control software. If lan-remote won't start or nobody can connect, ask your IT team.</p>
+    </div>
   </div>
 </section>
 
