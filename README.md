@@ -48,7 +48,7 @@ see its screen and use its mouse and keyboard. That's it.
 - **You stay in control:** the shared computer asks **"Allow this connection?"**
   first, and shows a red bar for the whole session with a **Disconnect** button.
 - **Unlocks a locked Mac:** type the Mac's password in the viewer and it unlocks,
-  then locks again when you disconnect. New in 0.2.0.
+  then locks again when you disconnect. New in 0.2.0, for macOS 15 and earlier.
 - **Fast:** only the parts of the screen that change are sent, compressed.
 - **Feels local:** keyboard shortcuts (Alt+Tab, Cmd+Tab, the Windows key) go to
   the other computer. Ctrl and Cmd are swapped automatically between Mac and Windows,
@@ -151,6 +151,9 @@ lock screen shows a list of users, click yours first.
 - Someone must be **signed in** on the Mac with lan-remote sharing, locked or not.
   At the login window, after a restart or a log out, lan-remote isn't running,
   so nothing can connect.
+- **Works on macOS 15 (Sequoia) and earlier.** On macOS 27, Screen Sharing
+  accepts the password but ignores the typing, so the viewer says
+  "Unlocking didn't work": unlock it at the Mac for now. We're working on it.
 
 ## Security and privacy
 
@@ -192,7 +195,7 @@ signed in.
 | Install | Into the **Applications** folder inside your home folder (press Shift+Cmd+H in Finder; make the folder if it isn't there). The main Applications folder needs an administrator. | Into **Applications** |
 | View another computer | ✅ Yes, no administrator needed. Cmd+Tab and similar shortcuts stay on your Mac unless **Accessibility** is allowed, which may ask for an administrator. | ✅ Yes |
 | Share this Mac | ✅ Yes. The first time, macOS asks once for an administrator's name and password; after that, the remaining permission prompts (**Screen & System Audio Recording**, **Accessibility**) just need **Allow**. | ✅ Yes. Turn both on once. |
-| Unlock the Mac at its lock screen | ✅ Yes, once an administrator turns on **Screen Sharing** and allows your user | ✅ Yes. Turn on **Screen Sharing** once. |
+| Unlock the Mac at its lock screen (macOS 15 and earlier) | ✅ Yes, once an administrator turns on **Screen Sharing** and allows your user | ✅ Yes. Turn on **Screen Sharing** once. |
 | Reach the Mac at the login window, after a restart | ❌ No: someone has to be signed in | ❌ No |
 
 There's no service on a Mac. Tested with a standard account on macOS 27, with a
@@ -264,6 +267,7 @@ check that your user is allowed under **Allow access for**.
 - One viewer per computer at a time.
 - A Mac can't be reached at its login window (after a restart or log out),
   only while someone is signed in.
+- Unlocking a locked Mac from the viewer doesn't work on macOS 27 yet.
 
 ## Free, and made with love
 
