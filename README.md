@@ -47,6 +47,8 @@ see its screen and use its mouse and keyboard. That's it.
   turn it into a session key, and everything after that is encrypted.
 - **You stay in control:** the shared computer asks **"Allow this connection?"**
   first, and shows a red bar for the whole session with a **Disconnect** button.
+- **Unlocks a locked Mac:** type the Mac's password in the viewer and it unlocks,
+  then locks again when you disconnect. New in 0.2.0.
 - **Fast:** only the parts of the screen that change are sent, compressed.
 - **Feels local:** keyboard shortcuts (Alt+Tab, Cmd+Tab, the Windows key) go to
   the other computer. Ctrl and Cmd are swapped automatically between Mac and Windows,
@@ -60,7 +62,7 @@ see its screen and use its mouse and keyboard. That's it.
 | **Mac** | [lan-remote-mac.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip) | macOS 11 or later, Intel or Apple silicon. Signed and notarized by Apple. |
 | **Windows** | [lan-remote-windows.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip) | Windows 10 or 11, 64-bit. |
 
-Version 0.1.0. **Both computers need the same version.**
+Version 0.2.0. **Both computers need the same version.**
 
 ## Install and first run
 
@@ -82,6 +84,11 @@ Version 0.1.0. **Both computers need the same version.**
 To **share this Mac**, also turn on lan-remote under
 **System Settings → Privacy & Security → Screen & System Audio Recording**.
 Then quit lan-remote from its menu-bar item and open it again.
+
+To be able to **unlock this Mac from the other computer**, also turn on
+**System Settings → General → Sharing → Screen Sharing** once (this needs an
+administrator). Click **ⓘ** next to it and check that your user is allowed under
+**Allow access for**. See [Unlock a locked Mac](#unlock-a-locked-mac).
 
 ### Windows
 
@@ -126,6 +133,25 @@ the menu-bar item (Mac).
 | **Ctrl+Alt+Enter** | Full screen on and off |
 | **Ctrl+Alt+← / →** | Switch between the other computer's monitors |
 
+### Unlock a locked Mac
+
+When the Mac you're viewing is locked, type its password in the viewer and press
+**Return**. A panel at the bottom of the window shows a dot for each character,
+says **"Unlocking the Mac..."**, and turns red if the password was wrong. If the
+lock screen shows a list of users, click yours first.
+
+- It needs **Screen Sharing** turned on once on that Mac (see [Install](#mac)).
+  macOS lets only its own Screen Sharing type at the lock screen, so lan-remote
+  on the Mac hands the password to it, on the Mac itself.
+- Nobody is at a locked Mac to click **Allow**, so the viewer gets in with the PIN
+  but can only see the lock screen: no mouse, keyboard or clipboard until it
+  unlocks the Mac with the Mac's password. If someone unlocks it at the Mac
+  instead, the viewer is disconnected.
+- When you disconnect, the Mac locks again.
+- Someone must be **signed in** on the Mac with lan-remote sharing, locked or not.
+  At the login window, after a restart or a log out, lan-remote isn't running,
+  so nothing can connect.
+
 ## Security and privacy
 
 - **The PIN never travels over the network.** Both computers turn it into a
@@ -136,7 +162,10 @@ the menu-bar item (Mac).
   to the other, on TCP port 47000. There are no servers, accounts or telemetry.
 - **The person at the shared computer decides:** they're asked before anyone
   connects, they see a red bar during the whole session, and they can end it with
-  one click.
+  one click. A locked Mac has nobody to ask, so there the viewer needs the PIN
+  *and* the Mac's password before it can do anything.
+- **The Mac password** (for unlocking) travels only inside the encrypted session
+  and is never stored.
 - **One viewer at a time**, and a computer either shares or views, never both,
   so screens can't loop inside each other.
 
@@ -163,7 +192,8 @@ signed in.
 | Install | Into the **Applications** folder inside your home folder (press Shift+Cmd+H in Finder; make the folder if it isn't there). The main Applications folder needs an administrator. | Into **Applications** |
 | View another computer | ✅ Yes, no administrator needed. Cmd+Tab and similar shortcuts stay on your Mac unless **Accessibility** is allowed, which may ask for an administrator. | ✅ Yes |
 | Share this Mac | ✅ Yes. The first time, macOS asks once for an administrator's name and password; after that, the remaining permission prompts (**Screen & System Audio Recording**, **Accessibility**) just need **Allow**. | ✅ Yes. Turn both on once. |
-| Reach the Mac at its lock screen | ❌ No | ❌ Not with lan-remote alone: see Troubleshooting |
+| Unlock the Mac at its lock screen | ✅ Yes, once an administrator turns on **Screen Sharing** and allows your user | ✅ Yes. Turn on **Screen Sharing** once. |
+| Reach the Mac at the login window, after a restart | ❌ No: someone has to be signed in | ❌ No |
 
 There's no service on a Mac. Tested with a standard account on macOS 27, with a
 fresh install. On a company-managed Mac, IT can turn these permissions off for
@@ -218,11 +248,12 @@ open there to view another computer. One direction at a time.
 Accessibility is still off for lan-remote. Turn both on in System Settings →
 Privacy & Security, then quit and reopen lan-remote.
 
-**The viewer shows the Mac's lock screen but typing does nothing**: macOS only
-lets its own Screen Sharing type at the lock screen. Turn on
-System Settings → General → Sharing → **Screen Sharing** once on that Mac.
-Then, to unlock, connect any VNC viewer to the Mac, type its password, close the
-VNC viewer, and connect with lan-remote.
+**The viewer says Screen Sharing is off**: turn on System Settings → General →
+Sharing → **Screen Sharing** on that Mac, then type the password again.
+
+**The viewer says the password is wrong, but it's right**: check Caps Lock, and
+that the keyboard layout matches the Mac's. In Screen Sharing's settings (ⓘ),
+check that your user is allowed under **Allow access for**.
 
 ## Known limits
 
@@ -231,6 +262,8 @@ VNC viewer, and connect with lan-remote.
 - Ctrl+Alt+Del can't be sent. Windows admin prompts (UAC) can only be controlled
   when the optional service is installed.
 - One viewer per computer at a time.
+- A Mac can't be reached at its login window (after a restart or log out),
+  only while someone is signed in.
 
 ## Free, and made with love
 
