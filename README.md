@@ -151,9 +151,9 @@ lock screen shows a list of users, click yours first.
 - Someone must be **signed in** on the Mac with lan-remote sharing, locked or not.
   At the login window, after a restart or a log out, lan-remote isn't running,
   so nothing can connect.
-- **Works on macOS 15 (Sequoia) and earlier.** On macOS 27, Screen Sharing
-  accepts the password but ignores the typing, so the viewer says
-  "Unlocking didn't work": unlock it at the Mac for now. We're working on it.
+- **Works on macOS 15 (Sequoia) and earlier.** On newer macOS (macOS 27), the
+  Mac needs to be unlocked physically, at the Mac itself: the viewer then says
+  "Unlocking didn't work".
 
 ## Security and privacy
 
@@ -267,7 +267,7 @@ check that your user is allowed under **Allow access for**.
 - One viewer per computer at a time.
 - A Mac can't be reached at its login window (after a restart or log out),
   only while someone is signed in.
-- Unlocking a locked Mac from the viewer doesn't work on macOS 27 yet.
+- On newer macOS (macOS 27), a locked Mac needs to be unlocked physically, at the Mac.
 
 ## Free, and made with love
 
