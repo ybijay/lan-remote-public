@@ -48,7 +48,7 @@ see its screen and use its mouse and keyboard. That's it.
 - **You stay in control:** the shared computer asks **"Allow this connection?"**
   first, and shows a red bar for the whole session with a **Disconnect** button.
 - **Unlocks a locked Mac:** type the Mac's password in the viewer and it unlocks,
-  then locks again when you disconnect. New in 0.2.0, for macOS 15 and earlier.
+  then locks again when you disconnect. New in 0.2.0.
 - **Fast:** only the parts of the screen that change are sent, compressed.
 - **Feels local:** keyboard shortcuts (Alt+Tab, Cmd+Tab, the Windows key) go to
   the other computer. Ctrl and Cmd are swapped automatically between Mac and Windows,
@@ -151,9 +151,20 @@ lock screen shows a list of users, click yours first.
 - Someone must be **signed in** on the Mac with lan-remote sharing, locked or not.
   At the login window, after a restart or a log out, lan-remote isn't running,
   so nothing can connect.
-- **Works on macOS 15 (Sequoia) and earlier.** On newer macOS (macOS 27), the
-  Mac needs to be unlocked physically, at the Mac itself: the viewer then says
-  "Unlocking didn't work".
+- **macOS 27 needs one more step,** because there Screen Sharing ignores typing
+  at the lock screen unless it signs in with its VNC password. On that Mac:
+  1. In **System Settings → General → Sharing**, click **ⓘ** next to Screen
+     Sharing (or Remote Management), turn on **VNC viewers may control screen
+     with password**, and set a password.
+  2. Save that same password for lan-remote, once, in Terminal (it asks for it
+     twice, and keeps it in your Keychain):
+     ```
+     security add-generic-password -s lan-remote-vnc -a lan-remote -w
+     ```
+  Unlocking then takes about 8 seconds. That VNC password is an older, weaker
+  kind (only its first 8 characters count), so pick one you use nowhere else.
+  Without this step, unlock that Mac at the Mac itself. macOS 15 and earlier
+  don't need it.
 
 ## Security and privacy
 
@@ -195,7 +206,7 @@ signed in.
 | Install | Into the **Applications** folder inside your home folder (press Shift+Cmd+H in Finder; make the folder if it isn't there). The main Applications folder needs an administrator. | Into **Applications** |
 | View another computer | ✅ Yes, no administrator needed. Cmd+Tab and similar shortcuts stay on your Mac unless **Accessibility** is allowed, which may ask for an administrator. | ✅ Yes |
 | Share this Mac | ✅ Yes. The first time, macOS asks once for an administrator's name and password; after that, the remaining permission prompts (**Screen & System Audio Recording**, **Accessibility**) just need **Allow**. | ✅ Yes. Turn both on once. |
-| Unlock the Mac at its lock screen (macOS 15 and earlier) | ✅ Yes, once an administrator turns on **Screen Sharing** and allows your user | ✅ Yes. Turn on **Screen Sharing** once. |
+| Unlock the Mac at its lock screen | ✅ Yes, once an administrator turns on **Screen Sharing** (and on macOS 27 its VNC password) | ✅ Yes. Turn on **Screen Sharing** once (macOS 27: also its VNC password). |
 | Reach the Mac at the login window, after a restart | ❌ No: someone has to be signed in | ❌ No |
 
 There's no service on a Mac. Tested with a standard account on macOS 27, with a
@@ -267,7 +278,8 @@ check that your user is allowed under **Allow access for**.
 - One viewer per computer at a time.
 - A Mac can't be reached at its login window (after a restart or log out),
   only while someone is signed in.
-- On newer macOS (macOS 27), a locked Mac needs to be unlocked physically, at the Mac.
+- On macOS 27, unlocking from the viewer needs Screen Sharing's VNC password set up
+  (see [Unlock a locked Mac](#unlock-a-locked-mac)).
 
 ## Free, and made with love
 
