@@ -109,7 +109,8 @@ sharing, and back. Next time it opens on whichever you used last.
 ### Share a computer (let someone see and control it)
 
 1. Click **Share this computer…**, choose a PIN (6 or more digits is safer)
-   and click **Start sharing**.
+   and click **Start sharing**. (A Mac set up for [unlocking on macOS 27](#unlock-a-locked-mac)
+   uses its VNC password as the PIN, so there's nothing to choose.)
 2. lan-remote shows this computer's address, such as `192.168.1.23`.
    - **Windows:** in a small "Sharing this computer" window.
    - **Mac:** click **lan-remote** at the right end of the menu bar, near the clock.
@@ -118,6 +119,9 @@ sharing, and back. Next time it opens on whichever you used last.
    you expect them. No answer within 30 seconds counts as no.
 5. A red bar shows at the top of the screen for as long as someone is connected.
    Click **Disconnect** on it to end the session.
+
+To switch to viewing another computer from a Mac that's sharing, choose
+**Stop sharing and connect to another computer…** in its menu-bar item.
 
 To stop sharing: **Stop sharing** in the small window (Windows), or **Quit** in
 the menu-bar item (Mac).
@@ -161,10 +165,14 @@ lock screen shows a list of users, click yours first.
      ```
      security add-generic-password -s lan-remote-vnc -a lan-remote -w
      ```
-  Unlocking then takes about 8 seconds. That VNC password is an older, weaker
-  kind (only its first 8 characters count), so pick one you use nowhere else.
+  Unlocking then takes about 8 to 9 seconds: the viewer shows
+  "Unlocking the Mac..." meanwhile. That VNC password is an older, weaker kind
+  (only its first 8 characters count), so pick one you use nowhere else.
   Without this step, unlock that Mac at the Mac itself. macOS 15 and earlier
   don't need it.
+- **Bonus: no PIN to choose.** With that VNC password saved, **Share this Mac**
+  doesn't ask for a PIN: the VNC password *is* the PIN, and the menu-bar item
+  says so. The other computer types it in the PIN field, exactly as you saved it.
 
 ## Security and privacy
 

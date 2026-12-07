@@ -306,9 +306,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
       </ol>
       <h3>To share this Mac</h3>
       <ol>
-        <li>Click <b>Share this Mac…</b>, choose a PIN and click <b>Start sharing</b>. lan-remote moves to the right end of the menu bar, near the clock.</li>
+        <li>Click <b>Share this Mac…</b>, choose a PIN and click <b>Start sharing</b>. lan-remote moves to the right end of the menu bar, near the clock. (A Mac set up for unlocking on macOS 27, below, uses its VNC password as the PIN.)</li>
         <li>The first time, turn on lan-remote in <b>System Settings → Privacy &amp; Security</b> under both <b>Screen &amp; System Audio Recording</b> and <b>Accessibility</b>. Then click <b>lan-remote</b> in the menu bar, choose <b>Quit</b>, and open it again.</li>
         <li>Click <b>lan-remote</b> in the menu bar to see this Mac's address, and give it and the PIN to the other person.</li>
+        <li>To view another computer instead, choose <b>Stop sharing and connect to another computer…</b> in that menu.</li>
       </ol>
       <h3>Optional: unlock this Mac from the other computer</h3>
       <p>macOS only lets its own Screen Sharing type at the lock screen, so lan-remote unlocks through it. Set it up once:</p>
@@ -322,7 +323,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <li>In Screen Sharing's (or Remote Management's) <b>ⓘ</b>, turn on <b>VNC viewers may control screen with password</b> and set a password.</li>
         <li>Save that same password for lan-remote once, in Terminal. It asks for it twice and keeps it in your Keychain:<pre><code>security add-generic-password -s lan-remote-vnc -a lan-remote -w</code></pre></li>
       </ol>
-      <p>Unlocking then takes about 8 seconds. That VNC password is an older, weaker kind (only its first 8 characters count), so pick one you use nowhere else. Without this step, unlock that Mac at the Mac itself.</p>
+      <p>Unlocking then takes about 8 to 9 seconds; the viewer shows "Unlocking the Mac..." meanwhile. That VNC password is an older, weaker kind (only its first 8 characters count), so pick one you use nowhere else. Without this step, unlock that Mac at the Mac itself.</p>
+      <p><b>Bonus: no PIN to choose.</b> With that VNC password saved, <b>Share this Mac</b> doesn't ask for a PIN: the VNC password is the PIN, and the menu-bar item says so. The other computer types it in the PIN field, exactly as you saved it.</p>
     </div>
 
     <div class="card panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" hidden>
