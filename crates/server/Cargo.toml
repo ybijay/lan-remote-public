@@ -1,0 +1,55 @@
+[package]
+name = "lanr-server"
+description = "lan-remote sharing side: shares this machine's screen and accepts input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+lanr-proto.workspace = true
+if-addrs = "0.15"
+sha2 = "0.10"
+# Unlocking a locked Mac through its Screen Sharing (see mac_unlock.rs).
+aes = "0.8"
+des = "0.8"
+getrandom = "0.2"
+md-5 = "0.10"
+num-bigint = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+lanr-proto = { workspace = true, features = ["clipboard"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Power",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Services",
+    "Win32_System_Shutdown",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+lanr-proto = { workspace = true, features = ["clipboard"] }
+block2 = "0.6"
+objc2 = "0.6"

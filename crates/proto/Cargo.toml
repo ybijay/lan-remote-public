@@ -1,0 +1,17 @@
+[package]
+name = "lanr-proto"
+description = "Wire protocol and tile codec shared by lan-remote client and server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lz4_flex.workspace = true
+arboard = { version = "3", default-features = false, optional = true }
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+hkdf = "0.12"
+sha2 = "0.10"
+spake2 = "0.4"
+
+[features]
+clipboard = ["dep:arboard"]

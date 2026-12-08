@@ -1,0 +1,39 @@
+lan-remote for Windows: first run
+=================================
+
+Both computers must be on the same home network (Wi-Fi or cable).
+The connection is encrypted, and the PIN is never sent over the network.
+Nothing to install: unzip anywhere (for example your Desktop).
+
+Double-click lan-remote.exe. If Windows says "Windows protected your PC":
+click "More info", then "Run anyway". The window opens on "Connect to
+another computer"; its button "Share this computer..." switches to
+sharing (and back). Next time it opens on whichever you used last.
+
+TO SHARE THIS PC (let another computer see and control it)
+1. Click "Share this computer...", choose a PIN (6+ digits is safer)
+   and click Start sharing (it is remembered, encrypted; next time it
+   shows as ****ab: leave the box empty to keep it). A small window shows this PC's address
+   ("Waiting for a connection at 192.168.x.x").
+2. The first time, Windows Firewall asks about network access:
+   tick the network type it offers (Private, or Public on some
+   Wi-Fi) and click Allow (this may ask for an admin
+   password once). Without it, nobody can connect.
+3. Give the other person the address and your PIN.
+When someone connects, you're asked whether to allow it: click Yes
+only if you expect them (no answer within 30 seconds counts as No).
+While someone is connected, a red bar shows at the top of the screen.
+Click Disconnect to end it. Click Stop sharing (or close the small
+window) to stop sharing.
+
+TO VIEW ANOTHER COMPUTER
+1. Type the address and PIN shown on the other computer, click Connect.
+   Optionally give it a name (e.g. "office Mac"). Next time, pick it
+   from the address list by its name: its PIN is filled in.
+2. Ctrl+Alt+Enter toggles full screen. Ctrl+Alt+Left/Right switches
+   between the other computer's monitors.
+3. If the other computer is a locked Mac, type its password and press
+   Enter to unlock it (that Mac needs Screen Sharing turned on once).
+
+One computer can either share or view, not both at once.
+Both computers need the same version of lan-remote.

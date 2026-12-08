@@ -1,0 +1,66 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --workspace
+      - name: Build release (single-file exe, see .cargo/config.toml)
+        run: cargo build --workspace --release
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item target/release/lan-remote.exe, windows/FIRST-RUN.txt dist/
+          Compress-Archive -Path dist/* -DestinationPath lan-remote-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lan-remote-windows
+          path: lan-remote-windows.zip
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin,aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --workspace
+      - name: Build universal app (ad-hoc signed here; sign on your Mac to share)
+        run: sh macos/make-app.sh --universal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lan-remote-mac
+          path: target/mac/lan-remote-mac.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" \
+            --title "lan-remote ${GITHUB_REF_NAME}" --notes "See FIRST-RUN.txt inside each zip." \
+            out/lan-remote-windows/lan-remote-windows.zip out/lan-remote-mac/lan-remote-mac.zip

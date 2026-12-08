@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/proto", "crates/server", "crates/client"]
+
+[workspace.package]
+version = "0.2.1"
+edition = "2021"
+license = "MIT"
+authors = ["Bijay Yerra", "Claude (Anthropic)"]
+
+[workspace.dependencies]
+lanr-proto = { path = "crates/proto" }
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# Unwind (not abort) so one failed session can be caught and logged
+# instead of taking down the always-on unattended server.
+strip = true

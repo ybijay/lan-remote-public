@@ -1,0 +1,39 @@
+[package]
+name = "lanr-client"
+description = "lan-remote: view and control another computer, or share this one"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+# The one app people run: viewer by default, sharing with `share`.
+[[bin]]
+name = "lan-remote"
+path = "src/main.rs"
+
+[dependencies]
+lanr-proto = { workspace = true, features = ["clipboard"] }
+lanr-server = { path = "../server" }
+
+# The window is built for Windows and macOS only; on other systems the client
+# runs headless (--bench), which keeps Linux CI free of X11 dependencies.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+softbuffer = { version = "0.4", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security_Cryptography",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"

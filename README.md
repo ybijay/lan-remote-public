@@ -16,6 +16,8 @@
   <a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip"><b>Download for Windows</b></a>
   &nbsp;·&nbsp;
   <a href="https://ybijay.github.io/lan-remote-public/">Website</a>
+  &nbsp;·&nbsp;
+  <a href="#source-code">Source code</a>
 </p>
 
 ---
@@ -48,12 +50,16 @@ see its screen and use its mouse and keyboard. That's it.
 - **You stay in control:** the shared computer asks **"Allow this connection?"**
   first, and shows a red bar for the whole session with a **Disconnect** button.
 - **Unlocks a locked Mac:** type the Mac's password in the viewer and it unlocks,
-  then locks again when you disconnect. New in 0.2.0.
+  then locks again when you disconnect. A Mac whose screen has gone dark wakes up
+  when you connect.
+- **Remembers your computers:** pick one from a list, by a name you give it
+  ("study PC"), with its PIN remembered and stored encrypted.
 - **Fast:** only the parts of the screen that change are sent, compressed.
 - **Feels local:** keyboard shortcuts (Alt+Tab, Cmd+Tab, the Windows key) go to
   the other computer. Ctrl and Cmd are swapped automatically between Mac and Windows,
   so copy and paste work as you'd expect. The text clipboard is shared both ways.
 - **Nothing to install:** a single app per computer, with no admin rights needed.
+- **Open source:** every line is here to read and build yourself. MIT license.
 
 ## Download
 
@@ -62,7 +68,8 @@ see its screen and use its mouse and keyboard. That's it.
 | **Mac** | [lan-remote-mac.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip) | macOS 11 or later, Intel or Apple silicon. Signed and notarized by Apple. |
 | **Windows** | [lan-remote-windows.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip) | Windows 10 or 11, 64-bit. |
 
-Version 0.2.0. **Both computers need the same version.**
+Version 0.2.1. **Both computers need the same version.** The version is shown
+in every lan-remote window's title (and at the top of the Mac's menu-bar item).
 
 ## Install and first run
 
@@ -108,9 +115,10 @@ sharing, and back. Next time it opens on whichever you used last.
 
 ### Share a computer (let someone see and control it)
 
-1. Click **Share this computer…**, choose a PIN (6 or more digits is safer)
-   and click **Start sharing**. (A Mac set up for [unlocking on macOS 27](#unlock-a-locked-mac)
-   uses its VNC password as the PIN, so there's nothing to choose.)
+1. Click **Share this computer…**, choose a PIN (8 or more characters is safer)
+   and click **Start sharing**. lan-remote remembers it, stored encrypted. Next
+   time it shows the PIN masked, like `••••ab`: leave the box empty to keep it,
+   or type a new one.
 2. lan-remote shows this computer's address, such as `192.168.1.23`.
    - **Windows:** in a small "Sharing this computer" window.
    - **Mac:** click **lan-remote** at the right end of the menu bar, near the clock.
@@ -128,9 +136,15 @@ the menu-bar item (Mac).
 
 ### View and control another computer
 
-1. On the start window, type the other computer's address and its PIN.
+1. On the start window, type the other computer's address and its PIN. You can
+   also give it a name, such as "study PC".
 2. Click **Connect**. A window opens with the other computer's screen.
 3. Close the window to disconnect.
+
+Next time, pick the computer from the address list (the last 8 are kept). Its
+name and PIN fill in by themselves. PINs are stored encrypted: in your Keychain
+on a Mac, and encrypted for your Windows user on Windows. A PIN that turns out to
+be wrong is forgotten.
 
 | Shortcut in the viewer | What it does |
 |---|---|
@@ -157,22 +171,20 @@ lock screen shows a list of users, click yours first.
   so nothing can connect.
 - **macOS 27 needs one more step,** because there Screen Sharing ignores typing
   at the lock screen unless it signs in with its VNC password. On that Mac:
-  1. In **System Settings → General → Sharing**, click **ⓘ** next to Screen
-     Sharing (or Remote Management), turn on **VNC viewers may control screen
-     with password**, and set a password.
-  2. Save that same password for lan-remote, once, in Terminal (it asks for it
-     twice, and keeps it in your Keychain):
-     ```
-     security add-generic-password -s lan-remote-vnc -a lan-remote -w
-     ```
-  Unlocking then takes about 8 to 9 seconds: the viewer shows
+  In **System Settings → General → Sharing**, click **ⓘ** next to Screen
+  Sharing (or Remote Management), turn on **VNC viewers may control screen
+  with password**, and set that password to **the same as your lan-remote
+  sharing PIN**. That's all: lan-remote uses its remembered sharing PIN to sign
+  in. Unlocking then takes about 8 to 9 seconds, and the viewer shows
   "Unlocking the Mac..." meanwhile. That VNC password is an older, weaker kind
-  (only its first 8 characters count), so pick one you use nowhere else.
+  (only its first 8 characters count), so use a PIN you use nowhere else.
   Without this step, unlock that Mac at the Mac itself. macOS 15 and earlier
-  don't need it.
-- **Bonus: no PIN to choose.** With that VNC password saved, **Share this Mac**
-  doesn't ask for a PIN: the VNC password *is* the PIN, and the menu-bar item
-  says so. The other computer types it in the PIN field, exactly as you saved it.
+  don't need it. (If you saved a VNC password in Terminal for 0.2.0, lan-remote
+  now uses it as its sharing PIN.)
+- **Remote Management instead of Screen Sharing?** Then your user must be allowed
+  there too: click its **ⓘ** and allow all users, or your user with
+  **Observe** and **Control**. Otherwise the viewer says the password is wrong,
+  even when it's right.
 
 ## Security and privacy
 
@@ -186,10 +198,17 @@ lock screen shows a list of users, click yours first.
   connects, they see a red bar during the whole session, and they can end it with
   one click. A locked Mac has nobody to ask, so there the viewer needs the PIN
   *and* the Mac's password before it can do anything.
+- **Guessing is slowed down.** After a couple of wrong PINs, each further wrong
+  PIN makes the next try wait longer, up to a minute, however many connections
+  someone uses.
+- **Remembered PINs are stored encrypted,** never as plain text.
 - **The Mac password** (for unlocking) travels only inside the encrypted session
   and is never stored.
 - **One viewer at a time**, and a computer either shares or views, never both,
   so screens can't loop inside each other.
+
+The details, including what is stored where and the limits, are in
+[SECURITY.md](SECURITY.md).
 
 ## Standard account or administrator?
 
@@ -237,13 +256,16 @@ In a Command Prompt opened with **Run as administrator**, in the folder with
 lan-remote.exe:
 
 ```
-lan-remote.exe install-service --password <a long PIN>
+lan-remote.exe install-service
 ```
 
-It copies the app to `C:\Program Files\lan-remote`, stores only a hash of the
-PIN, allows it through the firewall on private networks, and starts with Windows.
-There's no "Allow" question in this mode, but the red bar still shows during
-every session. To remove it:
+It asks for a PIN twice (shown as `*`; use a long one). It copies the app to
+`C:\Program Files\lan-remote`, stores only a hash of the PIN, allows it through
+the firewall on private networks, and starts with Windows. There's no "Allow"
+question in this mode, but the red bar still shows during every session. If the
+viewer unlocked the PC, it locks again when the viewer leaves. Task Manager shows
+two processes, **lan-remote-service** and **lan-remote-agent** (the part that
+shows the screen); that's expected. To remove it:
 
 ```
 lan-remote.exe uninstall-service
@@ -258,7 +280,9 @@ lan-remote.exe uninstall-service
   of network you're on (Private or Public).
 - A VPN on either computer can block local connections. Pause it and try again.
 
-**"Wrong PIN"**: type the PIN chosen on the shared computer.
+**"Wrong PIN"**: type the PIN chosen on the shared computer. After several wrong
+tries, connecting takes longer each time (up to a minute); that's the protection
+against guessing.
 
 **"That computer runs a different version"**: install the same version of
 lan-remote on both computers.
@@ -295,7 +319,25 @@ lan-remote is completely free. It was built with love, by a developer for
 developers, and for anyone with more than one computer at home who just wants
 them to talk to each other. No ads, no accounts, no subscriptions, no tracking.
 
+## Source code
+
+All of lan-remote's source code is in this repository, so you can read exactly
+what it does before you run it, or build it yourself:
+
+```
+cargo build --release
+```
+
+[DEVELOP.md](DEVELOP.md) explains the layout, how to build the Mac app, and the
+details; [PROTOCOL.md](PROTOCOL.md) describes the network protocol, and
+[SECURITY.md](SECURITY.md) how sessions are protected. The ready-to-run apps are
+in `downloads/`. Found a security problem? Please report it privately (see
+SECURITY.md).
+
 ## About
 
-lan-remote is written in Rust. This repository holds the ready-to-run apps and
-their documentation. License: [MIT](LICENSE).
+lan-remote is written in Rust. It was designed and developed by
+[Bijay Yerra](https://github.com/ybijay) together with Claude, Anthropic's AI
+assistant. The app says so too: "by Bijay, built with Claude", next to its version.
+
+© 2026 Bijay Yerra. Released under the [MIT license](LICENSE).

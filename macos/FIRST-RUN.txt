@@ -1,0 +1,64 @@
+lan-remote for Mac: first run
+=============================
+
+Both computers must be on the same home network (Wi-Fi or cable).
+The connection is encrypted, and the PIN is never sent over the network.
+
+Drag lan-remote into Applications and double-click it. If macOS says it
+can't check the app: open System Settings -> Privacy & Security, scroll
+down and click "Open Anyway". The window opens on "Connect to another
+computer"; its button "Share this Mac..." switches to sharing (and
+back). Next time it opens on whichever you used last.
+
+The first time, macOS asks you to allow lan-remote under Accessibility.
+Allow it: viewing needs it so shortcuts like Cmd+Tab go to the other
+computer, and sharing needs it so the other person can use the mouse
+and keyboard.
+
+TO SHARE THIS MAC (let another computer see and control it)
+1. Click "Share this Mac...", choose a PIN (6+ digits is safer) and
+   click Start sharing. lan-remote remembers it in your Keychain; next
+   time it shows it as ****ab: click Start sharing to keep it, or type
+   a new one. The window closes and "lan-remote" appears at
+   the RIGHT end of the menu bar (near the clock).
+2. The first time, allow it in System Settings -> Privacy & Security:
+     - Screen & System Audio Recording: switch on "lan-remote"
+     - Accessibility: switch on "lan-remote"
+   Then click "lan-remote" in the menu bar -> Quit, and open it again.
+   (A warning sign next to "lan-remote" means one of these is still off.)
+3. Click "lan-remote" in the menu bar to see this Mac's address
+   ("Waiting for a connection at 192.168.x.x"). Give the other person
+   that address and your PIN.
+When someone connects, you're asked "Allow this connection?": click
+Allow only if you expect them (no answer within 30 seconds = Deny).
+While someone is connected, a red bar shows at the top of the screen.
+Click Disconnect (or "lan-remote" -> Disconnect session) to end it.
+
+TO UNLOCK THIS MAC FROM THE OTHER COMPUTER (optional)
+Turn on System Settings -> General -> Sharing -> Screen Sharing once
+(needs an admin; under its (i) check your user is allowed). If Remote
+Management is on instead, your user must be allowed there too (its (i):
+All users, or add yours with Observe and Control), or unlocking says
+"wrong password" even when the password is right. Then, when
+the other computer views this Mac while it's locked, it types the Mac's
+password in its viewer and presses Return. Nobody can click Allow on a
+locked Mac, so that viewer gets in with the PIN but sees only the lock
+screen until the password is right. When it disconnects, the Mac locks
+again. Someone must be signed in: at the login window after a restart,
+lan-remote isn't running.
+On macOS 27 this also needs the VNC password: under Screen Sharing's (or
+Remote Management's) (i), turn on "VNC viewers may control screen with
+password" and set it to the same as your lan-remote sharing PIN (Screen
+Sharing uses only its first 8 characters). Unlocking takes 8 to 9 seconds.
+
+TO VIEW ANOTHER COMPUTER
+1. Type the address and PIN shown on the other computer, click Connect.
+   Optionally give it a name (e.g. "office Mac"). Next time, pick it
+   from the address list by its name: its PIN is filled in.
+2. Ctrl+Alt+Enter toggles full screen. Ctrl+Alt+Left/Right switches
+   between the other computer's monitors.
+3. If the other computer is a locked Mac, type its password and press
+   Return to unlock it.
+
+One computer can either share or view, not both at once.
+Both computers need the same version of lan-remote.
