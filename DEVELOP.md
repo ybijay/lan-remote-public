@@ -130,6 +130,31 @@ Download the latest build from the **Actions** tab (artifact
 rights are needed. Double-click `lan-remote.exe`. When you share for the
 first time, Windows Firewall asks: allow it on **Private networks**.
 
+## Use it (Ubuntu / Linux)
+
+Ubuntu views and controls a Windows PC, a Mac or another Ubuntu, and can
+share itself.
+`sh linux/make-package.sh` builds `target/linux/lan-remote-linux.tar.gz`
+(needs Rust, a C compiler and clang, plus `libpipewire-0.3-dev`); unpack it and run
+`lan-remote-linux/install.sh`, which puts the app in `~/.local/bin` and an
+entry in the app list, with no admin. The viewer window works on Wayland and
+X11 (the window libraries are loaded at run time, so building needs no
+desktop packages). The start window uses zenity (part of the Ubuntu
+desktop); saved PINs go to the desktop keyring (Secret Service) and are
+not remembered at all without one. Wayland keeps system shortcuts (Super,
+Alt+Tab) for the desktop, so on Linux they stay local. Sharing goes through the
+desktop's RemoteDesktop + ScreenCast portals (`platform/linux_portal.rs`,
+D-Bus via zbus): the picture arrives as a PipeWire stream
+(`platform/linux_pw.rs`, needs `libpipewire-0.3-dev` and clang to build,
+only libpipewire at run time, which every Ubuntu desktop has), input goes
+back as portal Notify calls with evdev codes. The first session shows
+Ubuntu's own permission dialog; its restore token is kept in
+`~/.config/lan-remote/remote-desktop-token` (mode 600) so later sessions
+start without it, and lan-remote's own Allow question is asked instead.
+Not yet: clipboard (Wayland keeps it per app; the portal's Clipboard
+interface is the route), the lock and login screens (not possible through
+the portal).
+
 ## Use it (Mac)
 
 `sh macos/make-app.sh` builds `target/mac/lan-remote.app` (add `--universal`

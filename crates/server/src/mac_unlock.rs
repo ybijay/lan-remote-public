@@ -768,8 +768,11 @@ mod tests {
                 s.write_all(&challenge).unwrap();
                 let answer = rd(&mut s, 16);
                 if answer != vnc_response(vnc.unwrap(), &challenge) {
-                    s.write_all(&[0, 0, 0, 1, 0, 0, 0, 4]).unwrap();
-                    s.write_all(b"nope").unwrap();
+                    // Failed, with the reason. The client may hang up as soon
+                    // as it reads "failed", so a write error here is fine
+                    // (unwrapping it killed this fake server on Windows, and
+                    // the client's next try then found nobody listening).
+                    let _ = s.write_all(&[0, 0, 0, 1, 0, 0, 0, 4, b'n', b'o', b'p', b'e']);
                     continue; // the unlock comes back to sign in as the user
                 }
                 s.write_all(&[0, 0, 0, 0]).unwrap();

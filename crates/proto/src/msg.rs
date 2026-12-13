@@ -37,6 +37,10 @@ pub enum HelloStatus {
     /// The person at the server declined (or didn't answer) the
     /// "Allow this connection?" prompt.
     Denied = 4,
+    /// The server's screen is locked and can't be shared until someone
+    /// unlocks it there (Ubuntu: the desktop allows no remote control of
+    /// its lock screen).
+    Locked = 5,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -439,6 +443,7 @@ impl Msg {
                     2 => HelloStatus::BadVersion,
                     3 => HelloStatus::Busy,
                     4 => HelloStatus::Denied,
+                    5 => HelloStatus::Locked,
                     _ => return Err(bad("unknown hello status")),
                 };
                 let width = r.u16()?;

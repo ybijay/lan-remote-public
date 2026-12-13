@@ -5,7 +5,7 @@
 <h1 align="center">lan-remote</h1>
 
 <p align="center">
-  <b>See and control your other computer at home: Mac or Windows, in any direction.</b><br>
+  <b>See and control your other computer at home: Mac, Windows or Ubuntu, in any direction.</b><br>
   No accounts, no cloud, no subscription. Your screen never leaves your home network.<br>
   <i>Completely free, and made with ♥ for developers and anyone with more than one computer at home.</i>
 </p>
@@ -14,6 +14,8 @@
   <a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip"><b>Download for Mac</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip"><b>Download for Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-linux.tar.gz"><b>Download for Ubuntu</b></a>
   &nbsp;·&nbsp;
   <a href="https://ybijay.github.io/lan-remote-public/">Website</a>
   &nbsp;·&nbsp;
@@ -25,7 +27,7 @@
 ## The problem
 
 Most homes have a mix of computers: a Windows PC in the study, a MacBook on
-the couch, maybe an old laptop running something in the corner. Reaching one
+the couch, maybe an old laptop running Ubuntu in the corner. Reaching one
 from the other should be simple, but the usual options don't fit:
 
 - **Cloud remote-desktop tools** need an account, often a subscription, and
@@ -38,11 +40,11 @@ from the other should be simple, but the usual options don't fit:
 
 ## What lan-remote does
 
-lan-remote is one small app for Mac and Windows. Run it on two computers on
+lan-remote is one small app for Mac, Windows and Ubuntu. Run it on two computers on
 the same home network, type the other computer's address and a PIN, and you
 see its screen and use its mouse and keyboard. That's it.
 
-- **Any direction:** Windows → Mac, Mac → Windows, Windows → Windows, Mac → Mac.
+- **Any direction:** between any two of Windows, Mac and Ubuntu, either way.
 - **Local only:** computers talk directly over your Wi-Fi or cable. No internet,
   accounts, relay servers or sign-ups.
 - **Private and encrypted:** the PIN is never sent over the network. Both sides
@@ -67,9 +69,14 @@ see its screen and use its mouse and keyboard. That's it.
 |---|---|---|
 | **Mac** | [lan-remote-mac.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip) | macOS 11 or later, Intel or Apple silicon. Signed and notarized by Apple. |
 | **Windows** | [lan-remote-windows.zip](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-windows.zip) | Windows 10 or 11, 64-bit. |
+| **Ubuntu** | [lan-remote-linux.tar.gz](https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-linux.tar.gz) | Ubuntu with its standard desktop (GNOME), 64-bit Intel/AMD. Tested on Ubuntu 26.04. New in 0.2.2. |
 
-Version 0.2.1. **Both computers need the same version.** The version is shown
+Version 0.2.2. **Both computers need the same version.** The version is shown
 in every lan-remote window's title (and at the top of the Mac's menu-bar item).
+
+**New in 0.2.2:** Ubuntu, both viewing and sharing. And a fix for everyone: a
+key or mouse button still held down when a session ends (Ctrl, say) is now
+released on the shared computer, instead of staying stuck there.
 
 ## Install and first run
 
@@ -107,6 +114,26 @@ administrator). Click **ⓘ** next to it and check that your user is allowed und
 4. The first time you **share** this PC, Windows Firewall asks about network
    access. Click **Allow**. Without it, nobody can connect.
 
+### Ubuntu
+
+1. Open a terminal in the folder with the download and run:
+   ```
+   tar xzf lan-remote-linux.tar.gz && lan-remote-linux/install.sh
+   ```
+   It installs for your user only (into `~/.local`), with no `sudo`. Remove it
+   again with `lan-remote-linux/install.sh --uninstall`.
+2. Open **lan-remote** from your app list (press the Super key, type lan-remote).
+3. The first time someone connects to this computer, Ubuntu itself asks
+   **"Allow remote interaction?"**. Click **Share**, with "remember" left on.
+   After that, lan-remote asks its own **"Allow this connection?"** instead.
+4. **If Ubuntu's firewall is on** (it is on some installs), the other computer
+   only sees "timed out". Allow lan-remote once in a terminal, ideally only
+   for your home network, for example:
+   ```
+   sudo ufw allow from 192.168.1.0/24 to any port 47000 proto tcp
+   ```
+   lan-remote's sharing window says when the firewall is on.
+
 ## How to use it
 
 lan-remote opens on **Connect to another computer**. Its
@@ -122,17 +149,21 @@ sharing, and back. Next time it opens on whichever you used last.
 2. lan-remote shows this computer's address, such as `192.168.1.23`.
    - **Windows:** in a small "Sharing this computer" window.
    - **Mac:** click **lan-remote** at the right end of the menu bar, near the clock.
+   - **Ubuntu:** click the small monitor icon in the top bar, next to Wi-Fi and
+     power. (Without Ubuntu's AppIndicators extension, a small window shows it instead.)
 3. Give the other person that address and your PIN.
 4. When they connect, you're asked **"Allow this connection?"**. Allow it only if
    you expect them. No answer within 30 seconds counts as no.
 5. A red bar shows at the top of the screen for as long as someone is connected.
-   Click **Disconnect** on it to end the session.
+   Click **Disconnect** on it to end the session. On Ubuntu, the top-bar icon
+   turns red instead (and Ubuntu shows its own sharing indicator); **Disconnect**
+   is in its menu.
 
 To switch to viewing another computer from a Mac that's sharing, choose
 **Stop sharing and connect to another computer…** in its menu-bar item.
 
-To stop sharing: **Stop sharing** in the small window (Windows), or **Quit** in
-the menu-bar item (Mac).
+To stop sharing: **Stop sharing** in the small window (Windows), **Quit** in
+the menu-bar item (Mac), or **Stop sharing** in the top-bar icon's menu (Ubuntu).
 
 ### View and control another computer
 
@@ -143,13 +174,16 @@ the menu-bar item (Mac).
 
 Next time, pick the computer from the address list (the last 8 are kept). Its
 name and PIN fill in by themselves. PINs are stored encrypted: in your Keychain
-on a Mac, and encrypted for your Windows user on Windows. A PIN that turns out to
-be wrong is forgotten.
+on a Mac, encrypted for your Windows user on Windows, and in your keyring on
+Ubuntu. A PIN that turns out to be wrong is forgotten.
 
 | Shortcut in the viewer | What it does |
 |---|---|
 | **Ctrl+Alt+Enter** | Full screen on and off |
 | **Ctrl+Alt+← / →** | Switch between the other computer's monitors |
+
+On Ubuntu, the desktop keeps a few system shortcuts (the Super key, Alt+Tab) for
+itself, so from an Ubuntu viewer they act on Ubuntu, not the other computer.
 
 ### Unlock a locked Mac
 
@@ -237,7 +271,12 @@ signed in.
 | Reach the Mac at the login window, after a restart | ❌ No: someone has to be signed in | ❌ No |
 
 There's no service on a Mac. Tested with a standard account on macOS 27, with a
-fresh install. On a company-managed Mac, IT can turn these permissions off for
+fresh install.
+
+**Ubuntu**: viewing and sharing need no administrator. Only allowing lan-remote
+through Ubuntu's firewall (if it's on) needs `sudo`, once. Ubuntu doesn't let
+apps control its lock screen or login screen; see
+[Locked or signed-out Ubuntu](#locked-or-signed-out-ubuntu). On a company-managed Mac, IT can turn these permissions off for
 everyone.
 
 **Using it on a work computer?** Check your company's rules first. Company-managed
@@ -271,6 +310,20 @@ shows the screen); that's expected. To remove it:
 lan-remote.exe uninstall-service
 ```
 
+## Locked or signed-out Ubuntu
+
+Ubuntu allows no app to see or control its lock screen or login screen; it
+pauses the picture and ignores remote input there. So:
+
+- While someone is connected, lan-remote keeps Ubuntu from locking itself when
+  idle. Locking it by hand still works (the viewer then shows a frozen picture
+  until it's unlocked at the computer).
+- Connecting to a locked Ubuntu says right away that it's locked.
+- To reach a locked or signed-out Ubuntu, use Ubuntu's own **Remote Login**
+  (Settings → System → Remote Desktop). It speaks RDP: from Windows use
+  **Remote Desktop Connection**, from a Mac Microsoft's free **Windows App**
+  (Mac App Store). If Ubuntu's firewall is on, allow port 3389 the same way.
+
 ## Troubleshooting
 
 **"Could not connect"**
@@ -279,6 +332,8 @@ lan-remote.exe uninstall-service
 - On Windows, make sure lan-remote is allowed in Windows Firewall, for the type
   of network you're on (Private or Public).
 - A VPN on either computer can block local connections. Pause it and try again.
+- **"Timed out" when connecting to Ubuntu:** Ubuntu's firewall is blocking it.
+  See step 4 of [Install: Ubuntu](#ubuntu).
 
 **"Wrong PIN"**: type the PIN chosen on the shared computer. After several wrong
 tries, connecting takes longer each time (up to a minute); that's the protection
@@ -286,6 +341,10 @@ against guessing.
 
 **"That computer runs a different version"**: install the same version of
 lan-remote on both computers.
+
+**"That computer's screen is locked"**: an Ubuntu computer is locked. Unlock it
+there, or see [Locked or signed-out Ubuntu](#locked-or-signed-out-ubuntu). (A
+0.2.1 viewer shows "unknown hello status" instead: update it.)
 
 **"That computer is busy"**: someone else is already viewing it, or lan-remote is
 open there to view another computer. One direction at a time.
@@ -310,6 +369,9 @@ check that your user is allowed under **Allow access for**.
 - One viewer per computer at a time.
 - A Mac can't be reached at its login window (after a restart or log out),
   only while someone is signed in.
+- Ubuntu can't be reached at its lock or login screen with lan-remote (use
+  Ubuntu's Remote Login). Sharing an Ubuntu computer doesn't share its
+  clipboard yet. Tested with Ubuntu's standard GNOME desktop on Wayland.
 - On macOS 27, unlocking from the viewer needs Screen Sharing's VNC password set up
   (see [Unlock a locked Mac](#unlock-a-locked-mac)).
 
@@ -328,8 +390,8 @@ what it does before you run it, or build it yourself:
 cargo build --release
 ```
 
-[DEVELOP.md](DEVELOP.md) explains the layout, how to build the Mac app, and the
-details; [PROTOCOL.md](PROTOCOL.md) describes the network protocol, and
+[DEVELOP.md](DEVELOP.md) explains the layout, how to build the Mac app and the
+Ubuntu package, and the details; [PROTOCOL.md](PROTOCOL.md) describes the network protocol, and
 [SECURITY.md](SECURITY.md) how sessions are protected. The ready-to-run apps are
 in `downloads/`. Found a security problem? Please report it privately (see
 SECURITY.md).

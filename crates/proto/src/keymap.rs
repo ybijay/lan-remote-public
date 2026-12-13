@@ -171,6 +171,42 @@ pub fn hid_to_mac_keycode(hid: u16) -> Option<u16> {
     })
 }
 
+/// HID usage → Linux evdev key code (`KEY_*`, as the desktop's remote
+/// desktop portal takes them). Most keys equal their set-1 scan code;
+/// extended and newer keys have their own codes.
+pub fn hid_to_evdev(hid: u16) -> Option<u16> {
+    Some(match hid {
+        0x46 => 99,                        // Print Screen (KEY_SYSRQ)
+        0x48 => 119,                       // Pause
+        0x49 => 110,                       // Insert
+        0x4A => 102,                       // Home
+        0x4B => 104,                       // Page Up
+        0x4C => 111,                       // Delete
+        0x4D => 107,                       // End
+        0x4E => 109,                       // Page Down
+        0x4F => 106,                       // Right
+        0x50 => 105,                       // Left
+        0x51 => 108,                       // Down
+        0x52 => 103,                       // Up
+        0x53 => 69,                        // Num Lock
+        0x54 => 98,                        // Keypad /
+        0x58 => 96,                        // Keypad Enter
+        0x65 => 127,                       // Menu (KEY_COMPOSE)
+        0x67 => 117,                       // Keypad =
+        0x68..=0x73 => 183 + (hid - 0x68), // F13-F24
+        0x87 => 89,                        // International1 (Ro)
+        0x89 => 124,                       // International3 (Yen)
+        0xE3 => 125,                       // Left Win/Cmd (KEY_LEFTMETA)
+        0xE4 => 97,                        // Right Ctrl
+        0xE6 => 100,                       // Right Alt
+        0xE7 => 126,                       // Right Win/Cmd
+        _ => match hid_to_win_scancode(hid)? {
+            sc @ 0..=0x7F => sc,
+            _ => return None,
+        },
+    })
+}
+
 /// Windows scan code (extended keys with `0xE0` in the high byte) → HID usage.
 pub fn win_scancode_to_hid(sc: u16) -> Option<u16> {
     use std::sync::OnceLock;
@@ -237,6 +273,27 @@ mod tests {
         assert_eq!(hid_to_mac_keycode(0x27), Some(0x1D)); // 0
         assert_eq!(hid_to_mac_keycode(0x45), Some(0x6F)); // F12
         assert_eq!(hid_to_mac_keycode(hid::LEFT_GUI), Some(0x37)); // Cmd
+        assert_eq!(hid_to_evdev(0x04), Some(30)); // a (KEY_A)
+        assert_eq!(hid_to_evdev(0x29), Some(1)); // Escape
+        assert_eq!(hid_to_evdev(0x45), Some(88)); // F12
+        assert_eq!(hid_to_evdev(0x52), Some(103)); // Up
+        assert_eq!(hid_to_evdev(0x55), Some(55)); // Keypad *
+        assert_eq!(hid_to_evdev(0x64), Some(86)); // ISO key (KEY_102ND)
+        assert_eq!(hid_to_evdev(0x73), Some(194)); // F24
+        assert_eq!(hid_to_evdev(hid::LEFT_GUI), Some(125));
+        assert_eq!(hid_to_evdev(hid::RIGHT_ALT), Some(100));
+        assert_eq!(hid_to_evdev(hid::PAUSE), Some(119));
+        // Every key the other tables know has an evdev code, none twice.
+        let mut seen = std::collections::HashSet::new();
+        for hid in 0..=0xE7u16 {
+            if hid_to_win_scancode(hid).is_some() || hid == hid::PAUSE {
+                let ev = hid_to_evdev(hid);
+                assert!(ev.is_some(), "no evdev code for {hid:#x}");
+                if hid != 0x32 {
+                    assert!(seen.insert(ev), "evdev code of {hid:#x} used twice");
+                }
+            }
+        }
         for hid in [0x04, 0x27, 0x2B, 0x4F, 0x58, 0xE0, 0xE7] {
             assert_eq!(
                 win_scancode_to_hid(hid_to_win_scancode(hid).unwrap()),

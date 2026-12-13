@@ -3,7 +3,10 @@
 //! and what the Name and PIN boxes should show for the address being typed
 //! or picked.
 
-#![cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))]
+#![cfg_attr(
+    not(any(windows, target_os = "macos", target_os = "linux")),
+    allow(dead_code)
+)]
 
 /// How many computers the Connect form's dropdown remembers.
 pub const MAX_RECENT: usize = 8;
@@ -119,6 +122,7 @@ pub fn address_of(recent: &[Entry], text: &str) -> String {
 /// `text`: a known computer's name and PIN; or both empty when they still
 /// hold what was filled in earlier (`auto`) for another computer. None
 /// leaves them as they are (e.g. typed by the person).
+#[cfg_attr(target_os = "linux", allow(dead_code))]
 pub fn fill_for(
     recent: &[Entry],
     text: &str,

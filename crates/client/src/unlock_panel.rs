@@ -1,7 +1,10 @@
 //! The panel drawn over a locked remote Mac: what to type, what happened,
 //! and a dot per typed character.
 
-#![cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))]
+#![cfg_attr(
+    not(any(windows, target_os = "macos", target_os = "linux")),
+    allow(dead_code)
+)]
 
 use lanr_proto::UnlockOutcome;
 

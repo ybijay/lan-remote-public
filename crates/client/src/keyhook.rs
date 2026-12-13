@@ -46,6 +46,7 @@ pub fn shortcut(hid_usage: u16, ctrl: bool, alt: bool) -> Option<Shortcut> {
     }
 }
 
+#[cfg_attr(target_os = "linux", allow(dead_code))]
 struct State {
     sender: Sender,
     on_shortcut: Box<dyn Fn(Shortcut) + Send>,
@@ -81,6 +82,13 @@ pub fn install(
     let ok = windows::install(window);
     #[cfg(target_os = "macos")]
     let ok = macos::install(window);
+    // Linux: Wayland doesn't let apps take system shortcuts this way, so
+    // they stay on this computer (ordinary keys still go through).
+    #[cfg(target_os = "linux")]
+    let ok = {
+        let _ = window;
+        false
+    };
     if !ok {
         *STATE.lock().unwrap() = None;
     }
@@ -94,6 +102,7 @@ pub fn set_focused(focused: bool) {
     }
 }
 
+#[cfg_attr(target_os = "linux", allow(dead_code))]
 fn focused() -> bool {
     FOCUSED.load(Ordering::SeqCst)
 }
@@ -114,6 +123,7 @@ pub fn release_all() {
 /// Called by the platform hook for each key while focused. Returns true if
 /// the key was consumed (sent to the remote or used locally) and must not
 /// reach the local system.
+#[cfg_attr(target_os = "linux", allow(dead_code))]
 fn on_key(hid_usage: u16, down: bool) -> bool {
     let mut guard = STATE.lock().unwrap();
     let Some(st) = guard.as_mut() else {

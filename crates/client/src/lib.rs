@@ -10,7 +10,7 @@ use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 pub mod keys;
 
 /// Sends messages to the server. Cheap to clone and share with the UI thread.
@@ -172,6 +172,14 @@ impl Connection {
             } => Err(io::Error::new(
                 io::ErrorKind::ConnectionRefused,
                 "the person at that computer declined (or didn't answer) the connection",
+            )),
+            Msg::HelloAck {
+                status: HelloStatus::Locked,
+                ..
+            } => Err(io::Error::new(
+                io::ErrorKind::ConnectionRefused,
+                "that computer's screen is locked, and it can't be controlled remotely until \
+                 someone unlocks it there (Ubuntu doesn't allow it). Unlock it, then connect again",
             )),
             Msg::HelloAck { status, .. } => Err(io::Error::new(
                 io::ErrorKind::Unsupported,

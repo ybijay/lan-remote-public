@@ -17,11 +17,32 @@ path = "src/main.rs"
 lanr-proto = { workspace = true, features = ["clipboard"] }
 lanr-server = { path = "../server" }
 
-# The window is built for Windows and macOS only; on other systems the client
-# runs headless (--bench), which keeps Linux CI free of X11 dependencies.
+# The viewer window. On Linux it talks to Wayland or X11 through libraries
+# loaded at run time (dlopen), so building needs no desktop packages.
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
 softbuffer = { version = "0.4", default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+winit = { version = "0.30", default-features = false, features = [
+    "rwh_06",
+    "x11",
+    "wayland",
+    "wayland-dlopen",
+    "wayland-csd-adwaita",
+] }
+softbuffer = { version = "0.4", default-features = false, features = [
+    "x11",
+    "x11-dlopen",
+    "wayland",
+    "wayland-dlopen",
+] }
+# Saved PINs go to the desktop's keyring (Secret Service, over D-Bus).
+keyring = { version = "3", default-features = false, features = [
+    "async-secret-service",
+    "async-io",
+    "crypto-rust",
+] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [

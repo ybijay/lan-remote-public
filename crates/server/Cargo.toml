@@ -53,3 +53,12 @@ windows = { version = "0.58", features = [
 lanr-proto = { workspace = true, features = ["clipboard"] }
 block2 = "0.6"
 objc2 = "0.6"
+
+# Ubuntu (Wayland): the desktop's screen-sharing portal (D-Bus) and the
+# PipeWire stream it hands over.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "4", default-features = false, features = ["async-io"] }
+pipewire = "0.8"
+# The sharing icon in the top bar (StatusNotifierItem, shown by Ubuntu's
+# AppIndicator support).
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }

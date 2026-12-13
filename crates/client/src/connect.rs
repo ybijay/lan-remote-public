@@ -1,22 +1,32 @@
 //! The app's start window, shown when it is started without an address or
 //! PIN (e.g. double-clicked): Connect to another computer, or Share this
 //! computer. Plus error pop-ups for that mode. Native controls only: a
-//! Win32 window on Windows, an `NSAlert` on macOS.
+//! Win32 window on Windows, an `NSAlert` on macOS, zenity on Linux.
 
 use crate::recent::{
     address_of, clean_name, find, format_recent, parse_recent, with_recent, Entry,
 };
 use std::path::PathBuf;
 
+#[cfg(target_os = "linux")]
+mod linux;
 #[cfg(target_os = "macos")]
 mod macos;
 #[cfg(windows)]
 mod windows;
 
+#[cfg(target_os = "linux")]
+use linux as imp;
 #[cfg(target_os = "macos")]
 use macos as imp;
 #[cfg(windows)]
 use windows as imp;
+
+/// Whether this computer can show the start window (zenity is there).
+#[cfg(target_os = "linux")]
+pub fn available() -> bool {
+    imp::available()
+}
 
 /// What the person picked in the start window.
 pub enum Choice<T> {
@@ -47,6 +57,7 @@ pub struct Form<'a> {
     pub error: Option<&'a str>,
     pub fields: &'a [Field<'a>],
     /// Which box has the cursor at the start.
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
     pub focus: usize,
     pub ok: &'a str,
     pub switch: &'a str,
@@ -131,7 +142,7 @@ pub fn ask(
 /// The PIN is remembered (encrypted) for next time, when it is shown
 /// masked: an empty box keeps it, anything typed replaces it.
 /// (On a Mac, sharing asks for its PIN itself: see `mac_banner::ask_pin`.)
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 pub fn ask_share_pin(error: Option<&str>) -> Choice<String> {
     let saved = secret_load(SHARE_KEY);
     let fields = [Field {
@@ -187,7 +198,7 @@ pub fn show_error(msg: &str) {
 }
 
 /// A note (not an error) with an OK button.
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 pub fn show_info(msg: &str) {
     imp::show_info(msg)
 }
@@ -203,6 +214,11 @@ fn data_file(name: &str) -> Option<PathBuf> {
     let base = PathBuf::from(std::env::var_os("APPDATA")?);
     #[cfg(target_os = "macos")]
     let base = PathBuf::from(std::env::var_os("HOME")?).join("Library/Application Support");
+    #[cfg(target_os = "linux")]
+    let base = match std::env::var_os("XDG_CONFIG_HOME").filter(|v| !v.is_empty()) {
+        Some(dir) => PathBuf::from(dir),
+        None => PathBuf::from(std::env::var_os("HOME")?).join(".config"),
+    };
     Some(base.join("lan-remote").join(name))
 }
 
@@ -274,9 +290,39 @@ fn pin_key(address: &str) -> String {
 }
 
 // Secrets: the Mac keeps them in the login Keychain, Windows encrypts them
-// for this Windows user (DPAPI) in a file next to the other settings.
+// for this Windows user (DPAPI) in a file next to the other settings, and
+// Linux keeps them in the desktop's keyring (Secret Service). If there is no
+// keyring, nothing is remembered: never plain text.
 
-#[cfg(windows)]
+#[cfg(target_os = "linux")]
+fn keyring_entry(key: &str) -> Option<keyring::Entry> {
+    keyring::Entry::new(lanr_server::secrets::VIEWER_SERVICE, key).ok()
+}
+
+#[cfg(target_os = "linux")]
+fn secret_load(key: &str) -> Option<String> {
+    keyring_entry(key)?
+        .get_password()
+        .ok()
+        .filter(|s| !s.is_empty())
+}
+
+#[cfg(target_os = "linux")]
+fn secret_save(key: &str, secret: &str) {
+    let saved = keyring_entry(key).map(|e| e.set_password(secret));
+    if !matches!(saved, Some(Ok(()))) {
+        eprintln!("Note: no keyring available, so this PIN isn't remembered.");
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn secret_forget(key: &str) {
+    if let Some(e) = keyring_entry(key) {
+        let _ = e.delete_credential();
+    }
+}
+
+#[cfg(any(windows, target_os = "linux"))]
 const SHARE_KEY: &str = "share this computer";
 
 #[cfg(target_os = "macos")]

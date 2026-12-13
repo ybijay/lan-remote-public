@@ -184,16 +184,31 @@ fn run(o: Opts) -> ! {
     let listener =
         TcpListener::bind(("0.0.0.0", port)).unwrap_or_else(|e| die(&listen_error(port, e)));
     let ips = lan_addresses();
-    #[cfg_attr(not(any(windows, target_os = "macos")), allow(unused_variables))]
+    #[cfg_attr(
+        not(any(windows, target_os = "macos", target_os = "linux")),
+        allow(unused_variables)
+    )]
     let waiting = match ips.first() {
         Some((ip, _)) => format!("Waiting for a connection at {ip}"),
         None => format!("Waiting for a connection on port {port}"),
     };
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     let waiting = format!(
         "{waiting} \u{2022} PIN {}",
         crate::secrets::masked(&password)
     );
+    // Ubuntu's firewall, when on, silently drops connections it wasn't told
+    // to allow: the other computer then only sees "timed out".
+    #[cfg(target_os = "linux")]
+    let waiting = if crate::platform::linux_share::firewall_on() {
+        format!(
+            "{waiting}\n\nUbuntu's firewall is on. If the other computer can't connect \
+             (timed out), allow lan-remote once in a terminal:\n\
+             sudo ufw allow {port}/tcp"
+        )
+    } else {
+        waiting
+    };
     match ips.as_slice() {
         [] => eprintln!("lan-remote is sharing this computer on port {port}."),
         [(ip, _)] => {
@@ -248,6 +263,19 @@ fn run(o: Opts) -> ! {
             std::process::exit(0);
         });
         crate::platform::mac_banner::run(waiting);
+    }
+    #[cfg(target_os = "linux")]
+    {
+        crate::session::set_ask(crate::platform::linux_share::ask);
+        if GUI.load(Ordering::SeqCst) {
+            std::thread::spawn(move || {
+                if let Err(e) = serve(listener, &cfg, &*real_platform(capture)) {
+                    die(&e.to_string());
+                }
+                std::process::exit(0);
+            });
+            crate::platform::linux_share::run(waiting);
+        }
     }
     #[cfg(not(target_os = "macos"))]
     {
@@ -372,9 +400,14 @@ fn real_platform(kind: String) -> Box<dyn Platform> {
     Box::new(crate::platform::macos::MacPlatform { kind })
 }
 
-#[cfg(not(any(windows, target_os = "macos")))]
+#[cfg(target_os = "linux")]
 fn real_platform(_kind: String) -> Box<dyn Platform> {
-    die("screen capture is only available on Windows and macOS; use --test-pattern")
+    Box::new(crate::platform::linux::LinuxPlatform::default())
+}
+
+#[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+fn real_platform(_kind: String) -> Box<dyn Platform> {
+    die("screen capture is only available on Windows, macOS and Linux; use --test-pattern")
 }
 
 /// IPv4 addresses other machines on the LAN could use, best guess first.
@@ -428,6 +461,8 @@ fn die(msg: &str) -> ! {
         crate::platform::mac_banner::alert(msg);
         #[cfg(windows)]
         crate::platform::win_share::show_error(msg);
+        #[cfg(target_os = "linux")]
+        crate::platform::linux_share::show_error(msg);
     }
     std::process::exit(2)
 }

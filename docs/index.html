@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lan-remote</title>
-<meta name="description" content="See and control your other computer at home, Mac or Windows, in any direction. No accounts, no cloud: your screen never leaves your home network.">
+<meta name="description" content="See and control your other computer at home, Mac, Windows or Ubuntu, in any direction. No accounts, no cloud: your screen never leaves your home network.">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ybijay.github.io/lan-remote-public/">
 <meta property="og:title" content="lan-remote: free, open-source remote desktop for your home network">
-<meta property="og:description" content="See and control your other computer, Windows or Mac, in any direction. No accounts, no cloud, encrypted, and open source (MIT).">
+<meta property="og:description" content="See and control your other computer, Windows, Mac or Ubuntu, in any direction. No accounts, no cloud, encrypted, and open source (MIT).">
 <meta property="og:image" content="https://ybijay.github.io/lan-remote-public/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -190,7 +190,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   <div class="hero">
     <div>
       <h1>Your other computer, right here.</h1>
-      <p class="lead">See and control any computer at home from any other, Mac or Windows, in any direction. No accounts, no cloud: your screen never leaves your home network.</p>
+      <p class="lead">See and control any computer at home from any other, Mac, Windows or Ubuntu, in any direction. No accounts, no cloud: your screen never leaves your home network.</p>
       <div class="buttons">
         <a class="btn primary" href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-mac.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -200,8 +200,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           <span>Download for Windows<small>Windows 10 and 11, 64-bit</small></span>
         </a>
+        <a class="btn primary" href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-linux.tar.gz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Download for Ubuntu<small>GNOME desktop, 64-bit · new</small></span>
+        </a>
       </div>
-      <p class="fine">Completely free: no ads, no accounts, no catch. Open source. Version 0.2.1: remembers your computers by name, wakes a sleeping Mac, and unlocks a locked one. Install the same version on both computers.</p>
+      <p class="fine">Completely free: no ads, no accounts, no catch. Open source. Version 0.2.2: now on Ubuntu too, viewing and sharing. Remembers your computers by name, wakes a sleeping Mac, and unlocks a locked one. Install the same version on both computers.</p>
     </div>
 
     <svg class="art" viewBox="0 0 440 300" role="img" aria-label="A laptop and a desktop monitor showing the same screen, connected by two arrows over the home network">
@@ -240,7 +244,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 <section id="why">
   <div class="wrap">
     <h2>Why another remote desktop?</h2>
-    <p class="sub">Most homes have a mix of computers: a Windows PC in the study, a MacBook on the couch. Reaching one from the other should be simple, but the usual options don't fit a home.</p>
+    <p class="sub">Most homes have a mix of computers: a Windows PC in the study, a MacBook on the couch, an Ubuntu laptop in the corner. Reaching one from the other should be simple, but the usual options don't fit a home.</p>
     <div class="problems">
       <div class="card"><h3>Cloud tools</h3><p>Need an account, often a subscription, and route your screen through someone else's servers, even when both computers are in the same room.</p></div>
       <div class="card"><h3>Windows Remote Desktop</h3><p>Can't be hosted on Windows Home, and can't show a Mac.</p></div>
@@ -257,7 +261,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     <div class="features">
       <div class="card feature">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg></div>
-        <h3>Mac and Windows, both ways</h3><p>Windows to Mac, Mac to Windows, Mac to Mac, Windows to Windows. One app does both viewing and sharing.</p>
+        <h3>Mac, Windows and Ubuntu, any way</h3><p>Any of them to any other, in either direction. One app does both viewing and sharing.</p>
       </div>
       <div class="card feature">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/></svg></div>
@@ -302,6 +306,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">Mac</button>
       <button class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false">Windows</button>
+      <button class="tab" role="tab" id="tab-ubuntu" aria-controls="panel-ubuntu" aria-selected="false">Ubuntu</button>
     </div>
 
     <div class="card panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
@@ -351,8 +356,26 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
       <p>It asks for a PIN twice, shown as <code>*</code>; use a long one. There's no Allow question in this mode, but the red bar still shows during every session, and if the viewer unlocked the PC, it locks again when the viewer leaves. Remove it with <code>lan-remote.exe uninstall-service</code>.</p>
     </div>
 
+    <div class="card panel" id="panel-ubuntu" role="tabpanel" aria-labelledby="tab-ubuntu" hidden>
+      <h3>Install</h3>
+      <ol>
+        <li><a href="https://github.com/ybijay/lan-remote-public/raw/main/downloads/lan-remote-linux.tar.gz">Download lan-remote-linux.tar.gz</a>. In a terminal, in the download's folder, run:
+          <pre><code>tar xzf lan-remote-linux.tar.gz &amp;&amp; lan-remote-linux/install.sh</code></pre>
+          It installs for your user only, with no <code>sudo</code>.</li>
+        <li>Open <b>lan-remote</b> from your app list (press the Super key and type lan-remote).</li>
+      </ol>
+      <h3>To share this computer</h3>
+      <ol>
+        <li>Click <b>Share this computer…</b>, choose a PIN and click <b>Start sharing</b>. A small monitor icon appears in the top bar, next to Wi-Fi and power; its menu shows the address, who is connected, <b>Disconnect</b> and <b>Stop sharing</b>. The PIN is remembered in your keyring.</li>
+        <li>The first time someone connects, Ubuntu itself asks <b>"Allow remote interaction?"</b>: click <b>Share</b>, with "remember" on. After that lan-remote asks its own "Allow this connection?".</li>
+        <li><b>If the other computer says "timed out"</b>, Ubuntu's firewall is on. Allow lan-remote once, ideally only for your home network, for example: <code>sudo ufw allow from 192.168.1.0/24 to any port 47000 proto tcp</code></li>
+      </ol>
+      <h3>Locked or signed out</h3>
+      <p>Ubuntu lets no app see or control its lock screen or login screen. While someone is connected, lan-remote keeps Ubuntu from locking itself when idle; connecting to a locked Ubuntu says it's locked. To reach a locked or signed-out Ubuntu, use Ubuntu's own <b>Remote Login</b> (Settings → System → Remote Desktop): from Windows with Remote Desktop Connection, from a Mac with Microsoft's free <b>Windows App</b>.</p>
+    </div>
+
     <h3 style="margin-top:28px">In the viewer</h3>
-    <p>Pick a computer you've used before from the address list: its name and PIN fill in by themselves (PINs are stored encrypted). <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> toggles full screen. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd> switches between the other computer's monitors. Close the window to disconnect. If the other computer is a locked Mac, type its password and press Return to unlock it.</p>
+    <p>Pick a computer you've used before from the address list: its name and PIN fill in by themselves (PINs are stored encrypted). <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Enter</kbd> toggles full screen. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd> switches between the other computer's monitors. Close the window to disconnect. If the other computer is a locked Mac, type its password and press Return to unlock it. From Ubuntu, the Super key and Alt+Tab stay with Ubuntu.</p>
   </div>
 </section>
 
@@ -387,6 +410,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <p class="note">On a standard account, install lan-remote into the Applications folder inside your home folder (Shift+Cmd+H in Finder; make the folder if needed): the main Applications folder needs an admin. There's no service on a Mac. Tested with a standard account on macOS 27, with a fresh install.</p>
       </div>
     </div>
+    <p class="note"><b>Ubuntu:</b> viewing and sharing need no admin; only allowing lan-remote through Ubuntu's firewall (if it's on) needs <code>sudo</code>, once.</p>
     <div class="card work">
       <h3>Using it on a work computer?</h3>
       <p>Check your company's rules first. Company-managed computers can block apps that aren't on an approved list, keep these permissions turned off, block incoming connections, or simply not allow remote-control software. If lan-remote won't start or nobody can connect, ask your IT team.</p>
@@ -422,6 +446,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   <div class="wrap">
     <h2>Questions</h2>
     <details><summary>It says "Could not connect".</summary><p>Check that both computers are on the same network and that the address matches what the shared computer shows. On Windows, make sure lan-remote is allowed in Windows Firewall for the network you're on. A VPN on either computer can block local connections; pause it and try again.</p></details>
+    <details><summary>Connecting to Ubuntu says "timed out".</summary><p>Ubuntu's firewall is blocking it. On the Ubuntu computer, allow lan-remote once in a terminal, for example <code>sudo ufw allow from 192.168.1.0/24 to any port 47000 proto tcp</code> (use your home network's range). lan-remote's sharing window says when the firewall is on.</p></details>
+    <details><summary>It says the other computer's screen is locked.</summary><p>That's an Ubuntu computer at its lock screen, which Ubuntu lets no app control. Unlock it there, or use Ubuntu's own Remote Login (RDP) to reach it: from Windows with Remote Desktop Connection, from a Mac with Microsoft's free Windows App.</p></details>
     <details><summary>It says "different version".</summary><p>Install the same version of lan-remote on both computers.</p></details>
     <details><summary>It says the other computer is busy.</summary><p>Someone else is already viewing it, or lan-remote is open there to view another computer. It works one direction at a time.</p></details>
     <details><summary>The Mac shows ⚠ next to lan-remote in the menu bar.</summary><p>Screen &amp; System Audio Recording or Accessibility is still off for lan-remote. Turn both on in System Settings → Privacy &amp; Security, then quit and reopen lan-remote.</p></details>
@@ -429,7 +455,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     <details><summary>The viewer says the password was wrong, but it's right.</summary><p>Check Caps Lock, and that the keyboard layout matches the Mac's. If the Mac's lock screen shows a list of users, click yours first. If it says Screen Sharing is off, turn it on in System Settings → General → Sharing.</p></details>
     <details><summary>Can I see the source code?</summary><p>Yes, all of it, on <a href="https://github.com/ybijay/lan-remote-public#source-code">GitHub</a>, under the MIT license. You can read exactly what it does, or build it yourself. How sessions are protected is in <a href="https://github.com/ybijay/lan-remote-public/blob/main/SECURITY.md">SECURITY.md</a>.</p></details>
     <details><summary>Does it work over the internet?</summary><p>No, on purpose. lan-remote is for computers on the same home network.</p></details>
-    <details><summary>Can I copy files or hear sound?</summary><p>Not yet. Text copy and paste works both ways.</p></details>
+    <details><summary>Can I copy files or hear sound?</summary><p>Not yet. Text copy and paste works both ways (not yet when sharing an Ubuntu computer).</p></details>
   </div>
 </section>
 
@@ -447,7 +473,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 
 <footer>
   <div class="wrap">
-    lan-remote 0.2.1 · Free and open source, MIT license · Made with ♥ in Rust · <a href="https://github.com/ybijay/lan-remote-public">GitHub</a><br>
+    lan-remote 0.2.2 · Free and open source, MIT license · Made with ♥ in Rust · <a href="https://github.com/ybijay/lan-remote-public">GitHub</a><br>
     Designed and developed by <a href="https://github.com/ybijay">Bijay Yerra</a> together with Claude, Anthropic's AI assistant. © 2026 Bijay Yerra.
   </div>
 </footer>
@@ -464,6 +490,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     }
     tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.id); }); });
     if (/Windows/i.test(navigator.userAgent)) pick('tab-win');
+    else if (/Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pick('tab-ubuntu');
   })();
 </script>
 </body>

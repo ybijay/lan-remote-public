@@ -5,20 +5,20 @@
 //! Ctrl+Alt+Enter toggles full screen (handled locally, not sent).
 //! The viewer window lives in `gui.rs`; sharing lives in `lanr_server::cli`.
 
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 mod connect;
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 mod gui;
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 mod keyhook;
-#[cfg(any(windows, target_os = "macos", test))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux", test))]
 mod recent;
-#[cfg(any(windows, target_os = "macos", test))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux", test))]
 mod unlock_panel;
 
 use lanr_client::{resolve, Connection, Event};
 use std::io::{self, Write};
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
@@ -65,12 +65,12 @@ fn main() {
             _ => die(&format!("unknown argument {a}\n{USAGE}")),
         }
     }
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
     let _ = (connect_mode, view_mode); // no start window here
 
     // Started without an address or PIN (e.g. double-clicked): show the
     // start window instead of asking in a console.
-    #[cfg(any(windows, target_os = "macos"))]
+    #[cfg(any(windows, target_os = "macos", target_os = "linux"))]
     if bench.is_none() && (target.is_none() || password.is_none()) {
         connect::hide_own_console();
         POPUP_ERRORS.store(true, Ordering::SeqCst);
@@ -94,6 +94,15 @@ fn main() {
         start_window(target, password);
         #[cfg(target_os = "macos")]
         start_window(target, password, view_mode);
+        #[cfg(target_os = "linux")]
+        {
+            let _ = view_mode;
+            // Without zenity (or a desktop), ask in the terminal instead.
+            if connect::available() {
+                start_window(target, password);
+            }
+            POPUP_ERRORS.store(false, Ordering::SeqCst);
+        }
     }
 
     // Never a client and a server on the same computer (screens would nest).
@@ -122,22 +131,22 @@ fn main() {
         return;
     }
 
-    #[cfg(any(windows, target_os = "macos"))]
+    #[cfg(any(windows, target_os = "macos", target_os = "linux"))]
     if let Err(msg) = gui::run(conn, addr) {
         die(&msg);
     }
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
     die("this build has no window on this OS; use --bench <seconds>");
 }
 
 /// Errors go to a pop-up instead of the console (start window mode).
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 static POPUP_ERRORS: AtomicBool = AtomicBool::new(false);
 
 /// The start window: Connect (the default), or Share this computer. Opens
 /// on whichever was used last; an address given on the command line means
 /// Connect.
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn start_window(mut target: Option<String>, mut password: Option<String>) -> ! {
     use connect::Choice;
     let mut share = target.is_none() && connect::last_mode_was_share();
@@ -268,13 +277,13 @@ fn take_env(key: &str) -> Option<String> {
     v.filter(|v| !v.is_empty())
 }
 
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 const NO_ADDRESS: &str =
     "Type the other computer's IP address (lan-remote shows it there while sharing).";
 
 /// One connection attempt from the start window. The error says why, and
 /// whether it was the PIN.
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", target_os = "linux"))]
 fn try_connect(
     target: &str,
     pin: &str,
@@ -307,7 +316,7 @@ fn try_connect(
 
 /// Asks for the address and PIN until a connection works. None if the
 /// person chose "Share this computer" instead; exits if they cancel.
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn connect_with_form(
     target: Option<String>,
     password: Option<String>,
@@ -442,7 +451,7 @@ fn prompt(q: &str) -> String {
 
 fn die(msg: &str) -> ! {
     eprintln!("{msg}");
-    #[cfg(any(windows, target_os = "macos"))]
+    #[cfg(any(windows, target_os = "macos", target_os = "linux"))]
     if POPUP_ERRORS.load(Ordering::SeqCst) {
         connect::show_error(msg);
         std::process::exit(2);

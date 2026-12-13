@@ -73,9 +73,21 @@ pub trait Platform: Sync {
     fn displays(&self) -> Vec<DisplayInfo>;
     fn capturer(&self, display: &DisplayInfo) -> io::Result<Box<dyn Capturer>>;
     fn injector(&self) -> Box<dyn Injector>;
+    /// Gets this computer ready for a session that was just allowed, and
+    /// keeps it so until the returned guard is dropped (on Ubuntu: the
+    /// desktop's remote desktop permission, which may ask the person at
+    /// the computer). PermissionDenied means it was declined there.
+    fn begin_session(&self) -> io::Result<Option<Box<dyn std::any::Any>>> {
+        Ok(None)
+    }
     /// True while the screen is locked (the OS then ignores injected input).
     fn screen_locked(&self) -> bool {
         false
+    }
+    /// False where a locked screen can't be shared at all (Ubuntu): a
+    /// viewer is then turned away with `HelloStatus::Locked`.
+    fn can_share_locked(&self) -> bool {
+        true
     }
     /// Keeps the display on (so the idle lock doesn't kick in) until the
     /// returned guard is dropped. Called on the session's thread.
@@ -360,6 +372,16 @@ pub fn handle_client(stream: TcpStream, cfg: &Config, platform: &dyn Platform) -
     // as the lock screen: no input and no clipboard until it unlocks the Mac
     // with the Mac's password (`Unlock`).
     let mut password_gate = false;
+    // Nothing to show or control, and nobody there to ask: say so.
+    if status == HelloStatus::Ok && !platform.can_share_locked() {
+        let locked = platform.screen_locked();
+        eprintln!("screen locked: {locked}");
+        if locked {
+            eprintln!("the screen is locked: turning the viewer away");
+            status = HelloStatus::Locked;
+            drop(active.take());
+        }
+    }
     if status == HelloStatus::Ok {
         let peer = stream
             .peer_addr()
@@ -376,6 +398,23 @@ pub fn handle_client(stream: TcpStream, cfg: &Config, platform: &dyn Platform) -
         } else {
             status = HelloStatus::Denied;
             drop(active.take()); // frees the slot for the next viewer
+        }
+    }
+    // Held until the session ends (see `Platform::begin_session`).
+    let mut _platform_session = None;
+    if status == HelloStatus::Ok {
+        match platform.begin_session() {
+            Ok(guard) => _platform_session = guard,
+            Err(e) if e.kind() == io::ErrorKind::PermissionDenied => {
+                eprintln!("{e}");
+                status = HelloStatus::Denied;
+                drop(active.take());
+            }
+            Err(e) => {
+                eprintln!("could not start sharing the screen: {e}");
+                status = HelloStatus::Denied;
+                drop(active.take());
+            }
         }
     }
     let swap = cfg.swap_cmd_ctrl && needs_cmd_ctrl_swap(client_os, Os::current());
@@ -672,6 +711,40 @@ fn is_disconnect(e: &io::Error) -> bool {
     )
 }
 
+/// Keys and mouse buttons the viewer is holding down on this machine.
+#[derive(Default)]
+struct Held {
+    keys: Vec<u16>,
+    buttons: Vec<Button>,
+}
+
+impl Held {
+    fn key(&mut self, hid: u16, down: bool) {
+        self.keys.retain(|&k| k != hid);
+        if down {
+            self.keys.push(hid);
+        }
+    }
+    fn button(&mut self, b: Button, down: bool) {
+        self.buttons.retain(|&x| x != b);
+        if down {
+            self.buttons.push(b);
+        }
+    }
+    /// Lets go of everything still held, newest first.
+    fn release(&mut self, injector: &mut dyn Injector) {
+        for k in std::mem::take(&mut self.keys).into_iter().rev() {
+            injector.key(k, false);
+        }
+        for b in std::mem::take(&mut self.buttons).into_iter().rev() {
+            injector.pointer_button(b, false);
+        }
+    }
+}
+
+/// Reads the viewer's input until it goes. However the session ends (the
+/// viewer closes, the network drops, Disconnect is clicked), anything it was
+/// still holding is released, so Ctrl or Cmd doesn't stay pressed here.
 #[allow(clippy::too_many_arguments)]
 fn input_loop(
     reader: &mut impl io::Read,
@@ -682,6 +755,35 @@ fn input_loop(
     unlockable: &AtomicBool,
     gate: &AtomicBool,
     select_display: impl Fn(usize),
+) -> io::Result<()> {
+    let mut held = Held::default();
+    let r = read_input(
+        reader,
+        acked,
+        writer,
+        injector,
+        swap,
+        unlockable,
+        gate,
+        select_display,
+        &mut held,
+    );
+    let mut inj = injector.lock().unwrap_or_else(|e| e.into_inner());
+    held.release(&mut **inj);
+    r
+}
+
+#[allow(clippy::too_many_arguments)]
+fn read_input(
+    reader: &mut impl io::Read,
+    acked: &AtomicU32,
+    writer: &Mutex<impl Write>,
+    injector: &Mutex<Box<dyn Injector>>,
+    swap: bool,
+    unlockable: &AtomicBool,
+    gate: &AtomicBool,
+    select_display: impl Fn(usize),
+    held: &mut Held,
 ) -> io::Result<()> {
     loop {
         let msg = match read_msg(reader) {
@@ -700,6 +802,7 @@ fn input_loop(
             Msg::FrameAck { frame_id } => acked.store(frame_id, Ordering::SeqCst),
             Msg::PointerMove { x, y } => injector.lock().unwrap().pointer_move(x, y),
             Msg::PointerButton { button, down } => {
+                held.button(button, down);
                 injector.lock().unwrap().pointer_button(button, down)
             }
             Msg::Wheel { dx, dy } => injector.lock().unwrap().wheel(dx, dy),
@@ -709,6 +812,7 @@ fn input_loop(
                 } else {
                     hid_usage
                 };
+                held.key(hid, down);
                 injector.lock().unwrap().key(hid, down)
             }
             Msg::Clipboard {
@@ -751,6 +855,45 @@ fn input_loop(
                 other.type_byte()
             ),
         }
+    }
+}
+
+#[cfg(test)]
+mod held_tests {
+    use super::*;
+
+    #[derive(Default)]
+    struct Record(Vec<String>);
+    impl Injector for Record {
+        fn pointer_move(&mut self, _: u16, _: u16) {}
+        fn pointer_button(&mut self, b: Button, down: bool) {
+            self.0.push(format!("{b:?} {down}"));
+        }
+        fn wheel(&mut self, _: i16, _: i16) {}
+        fn key(&mut self, hid: u16, down: bool) {
+            self.0.push(format!("{hid:#x} {down}"));
+        }
+        fn set_clipboard_text(&mut self, _: &str) {}
+        fn poll_clipboard_text(&mut self) -> Option<String> {
+            None
+        }
+    }
+
+    #[test]
+    fn whatever_is_still_held_is_released_at_the_end() {
+        let mut held = Held::default();
+        held.key(0xE0, true); // Ctrl
+        held.key(0x06, true); // C
+        held.key(0x06, false);
+        held.key(0xE3, true); // Cmd / Windows key
+        held.key(0xE3, true); // auto-repeat: still once
+        held.button(Button::Left, true);
+        let mut rec = Record::default();
+        held.release(&mut rec);
+        assert_eq!(rec.0, ["0xe3 false", "0xe0 false", "Left false"]);
+        // Nothing left to release a second time.
+        held.release(&mut rec);
+        assert_eq!(rec.0.len(), 3);
     }
 }
 

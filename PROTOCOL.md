@@ -43,7 +43,7 @@ after the key exchange is encrypted and authenticated (ChaCha20-Poly1305).
 | 0x01 | Hello | C → S | `magic[4]="LANR"`, `u16 version=6`, `u8 pake_len`, `pake[pake_len]` (SPAKE2 message), `u8 os` (0 unknown, 1 Windows, 2 macOS, 3 Linux) |
 | 0x03 | PakeReply | S → C | SPAKE2 message (rest of payload) |
 | 0x04 | KeyConfirm | C → S | empty; first encrypted message |
-| 0x02 | HelloAck | S → C | `u8 status` (0 ok, 1 bad password, 2 bad version, 3 busy: another client is connected, 4 declined at the server), `u16 width`, `u16 height`, `u8 pixel_format` (1 = RGB565) |
+| 0x02 | HelloAck | S → C | `u8 status` (0 ok, 1 bad password, 2 bad version, 3 busy: another client is connected, 4 declined at the server, 5 the server's screen is locked and it can't be controlled until someone unlocks it there: an Ubuntu server, new in 0.2.2), `u16 width`, `u16 height`, `u8 pixel_format` (1 = RGB565) |
 
 ## Screen updates (server → client)
 

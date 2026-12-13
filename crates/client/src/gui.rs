@@ -179,7 +179,7 @@ pub fn run(conn: Connection, addr: SocketAddr) -> Result<(), String> {
             eprintln!("{msg}");
             // A note, not an error (Windows only: on the Mac no alert may
             // run after winit, see above).
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "linux"))]
             if crate::POPUP_ERRORS.load(Ordering::SeqCst) {
                 crate::connect::show_info(&msg);
             }
@@ -579,6 +579,15 @@ impl ApplicationHandler<UserEvent> for App {
             if let Ok(icon) = winit::window::Icon::from_resource(1, None) {
                 attrs = attrs.with_window_icon(Some(icon));
             }
+        }
+        // Linux: ties the window to lan-remote.desktop (its icon and name in
+        // the dock), on Wayland and X11.
+        #[cfg(target_os = "linux")]
+        {
+            use winit::platform::wayland::WindowAttributesExtWayland;
+            use winit::platform::x11::WindowAttributesExtX11;
+            attrs = WindowAttributesExtWayland::with_name(attrs, "lan-remote", "lan-remote");
+            attrs = WindowAttributesExtX11::with_name(attrs, "lan-remote", "lan-remote");
         }
         if let Some(m) = el.primary_monitor() {
             let s = m.size();

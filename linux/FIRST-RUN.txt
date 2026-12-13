@@ -1,0 +1,47 @@
+lan-remote for Ubuntu
+=====================
+
+View and control another computer (Windows, Mac or Ubuntu) from Ubuntu,
+or share this Ubuntu computer. Test build: sharing is new.
+
+Install (no admin needed)
+1. Unpack the download: tar xzf lan-remote-linux.tar.gz
+2. Run:                 lan-remote-linux/install.sh
+3. Open lan-remote from your app list (press the Super key, type lan-remote).
+
+Connect
+- Type the address the other computer shows while sharing (e.g.
+  192.168.1.23), and its PIN. Optionally give it a name, like "office Mac".
+- Next time, pick it from the list. Leave the PIN empty to use the saved
+  one. PINs are kept in your keyring (encrypted), never as plain text.
+- Ctrl+Alt+Enter: full screen. Ctrl+Alt+Left/Right: the other computer's
+  monitors. Close the window to disconnect.
+
+Share this computer
+- In the start window, click "Share this computer...", choose a PIN (it is
+  remembered, encrypted), and click "Start sharing". A small window shows
+  this computer's address and who is connected. "Stop sharing" ends it.
+- The first time someone connects, Ubuntu itself asks "Allow remote
+  interaction?" Allow it (leave "remember" on): later connections then
+  ask with lan-remote's own "Allow this connection?" instead.
+- If the other computer says "timed out", Ubuntu's firewall is blocking
+  it (the sharing window says when the firewall is on). Allow lan-remote
+  once, in a terminal:  sudo ufw allow 47000/tcp
+  (or only for your home network, e.g.
+   sudo ufw allow from 192.168.1.0/24 to any port 47000 proto tcp)
+- While someone is connected, Ubuntu's top bar shows a sharing icon; you
+  can end the session from there too.
+- Not yet: sharing the clipboard. Ubuntu allows no remote control of its
+  lock screen or login screen, so stay signed in and unlocked while
+  sharing (lan-remote keeps it from locking itself while someone is
+  connected; connecting to a locked one says so).
+- To reach a locked or signed-out Ubuntu, use Ubuntu's own Remote Login
+  (Settings > System > Remote Desktop). It speaks RDP: from Windows use
+  Remote Desktop Connection, from a Mac Microsoft's free "Windows App".
+
+Good to know
+- Ubuntu keeps system shortcuts like Super and Alt+Tab for itself, so they
+  act on Ubuntu, not on the other computer. Ordinary typing, Ctrl+C and
+  Ctrl+V (Cmd on a Mac) go through, and the text clipboard is shared.
+- Both computers need the same version of lan-remote.
+- Remove it with: lan-remote-linux/install.sh --uninstall
