@@ -382,7 +382,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 <section id="accounts">
   <div class="wrap">
     <h2>Standard account or administrator?</h2>
-    <p class="sub">A standard (non-administrator) account, such as many work computers have, can view another computer without any help. Sharing needs an administrator's password once, the first time. Here is what changes, and what can be reached when nobody is signed in.</p>
+    <p class="sub">A standard (non-administrator) account, such as many work computers have, can view another computer without any help. Sharing may need an administrator once, the first time. Here is what changes, and what can be reached when nobody is signed in.</p>
     <div class="two">
       <div class="card">
         <h3 class="th">Windows</h3>
@@ -410,7 +410,18 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
         <p class="note">On a standard account, install lan-remote into the Applications folder inside your home folder (Shift+Cmd+H in Finder; make the folder if needed): the main Applications folder needs an admin. There's no service on a Mac. Tested with a standard account on macOS 27, with a fresh install.</p>
       </div>
     </div>
-    <p class="note"><b>Ubuntu:</b> viewing and sharing need no admin; only allowing lan-remote through Ubuntu's firewall (if it's on) needs <code>sudo</code>, once.</p>
+    <div class="card" style="margin-top:20px">
+      <h3 class="th">Ubuntu</h3>
+      <table class="acc">
+        <thead><tr><th></th><th>Standard</th><th>Admin</th></tr></thead>
+        <tbody>
+          <tr><td>Install</td><td class="y">Yes<span>Installs into your home folder, no sudo</span></td><td class="y">Yes</td></tr>
+          <tr><td>View another computer</td><td class="y">Yes<span>The Super key and Alt+Tab stay on your Ubuntu computer</span></td><td class="y">Yes</td></tr>
+          <tr><td>Share this computer</td><td class="y">Yes<span>Ubuntu asks once to allow remote interaction. If its firewall (ufw) is on, an admin must allow port 47000 once</span></td><td class="y">Yes<span>If the firewall is on, run the sudo ufw command once</span></td></tr>
+          <tr><td>Reach it at its lock or login screen</td><td class="n">No<span>Ubuntu lets no app control them</span></td><td class="n">No<span>Not with lan-remote. Ubuntu's own Remote Login can, once an admin turns it on</span></td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="card work">
       <h3>Using it on a work computer?</h3>
       <p>Check your company's rules first. Company-managed computers can block apps that aren't on an approved list, keep these permissions turned off, block incoming connections, or simply not allow remote-control software. If lan-remote won't start or nobody can connect, ask your IT team.</p>

@@ -247,8 +247,8 @@ The details, including what is stored where and the limits, are in
 ## Standard account or administrator?
 
 A standard (non-administrator) account, such as many work computers have, can
-view another computer without any help. Sharing needs an administrator's
-password once, the first time. Here is what changes, and what can be reached when nobody is
+view another computer without any help. Sharing may need an
+administrator once, the first time. Here is what changes, and what can be reached when nobody is
 signed in.
 
 **Windows**
@@ -271,13 +271,17 @@ signed in.
 | Reach the Mac at the login window, after a restart | ❌ No: someone has to be signed in | ❌ No |
 
 There's no service on a Mac. Tested with a standard account on macOS 27, with a
-fresh install.
-
-**Ubuntu**: viewing and sharing need no administrator. Only allowing lan-remote
-through Ubuntu's firewall (if it's on) needs `sudo`, once. Ubuntu doesn't let
-apps control its lock screen or login screen; see
-[Locked or signed-out Ubuntu](#locked-or-signed-out-ubuntu). On a company-managed Mac, IT can turn these permissions off for
+fresh install. On a company-managed Mac, IT can turn these permissions off for
 everyone.
+
+**Ubuntu**
+
+| | Standard account | Administrator account |
+|---|---|---|
+| Install | ✅ Yes. `install.sh` installs into your home folder, no `sudo`. | ✅ Yes, the same way |
+| View another computer | ✅ Yes. The Super key and Alt+Tab stay on your Ubuntu computer. | ✅ Yes |
+| Share this computer | ✅ Yes. The first time someone connects, Ubuntu asks once to allow remote interaction. If Ubuntu's firewall (ufw) is on, an administrator has to allow port 47000 once (see [Install on Ubuntu](#ubuntu)). | ✅ Yes. If the firewall is on, run the `sudo ufw allow …` command once. |
+| Reach it at its lock screen or login screen | ❌ No: Ubuntu lets no app control them | ❌ Not with lan-remote. Ubuntu's own **Remote Login** can (an administrator turns it on): see [Locked or signed-out Ubuntu](#locked-or-signed-out-ubuntu). |
 
 **Using it on a work computer?** Check your company's rules first. Company-managed
 computers can block apps that aren't on an approved list, keep these permissions
